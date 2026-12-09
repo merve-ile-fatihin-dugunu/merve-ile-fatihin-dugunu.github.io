@@ -31,14 +31,14 @@
 @font-face{font-family:"Coco Gothic";src:url(coco-bold.woff) format("woff");font-weight:700;font-display:swap}
 :root{color-scheme:dark;--bg:#141c17;--bg2:#24312a;--ink:#eef2ea;--soft:#c9d4c3;--bordo:#3E4830}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 90% at 50% 40%,var(--bg2),var(--bg) 70%);color:var(--ink);font:16px/1.4 "Coco Gothic",Jost,Futura,"Century Gothic",sans-serif;overflow:hidden;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+html{height:100%;background:#141c17;overflow-x:hidden;overflow-x:clip}
+body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;padding:18px 0;background:radial-gradient(120% 90% at 50% 40%,var(--bg2),var(--bg) 70%);color:var(--ink);font:16px/1.4 "Coco Gothic",Jost,Futura,"Century Gothic",sans-serif;overflow-x:hidden;overflow-x:clip;display:grid;place-items:safe center;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.stage{width:min(94vw,660px,calc((100vh - 250px) * 1.3333));display:flex;flex-direction:column;align-items:center;gap:16px}
+.stage{width:min(94vw,660px,calc((100vh - 400px) * 1.3333));width:min(94vw,660px,calc((100svh - 400px) * 1.3333));display:flex;flex-direction:column;align-items:center;gap:16px}
 .card{position:relative;width:100%;aspect-ratio:1408/1056;cursor:pointer;touch-action:pan-y;container-type:inline-size;user-select:none}
 .page{position:absolute;inset:0;transition:transform 1.15s cubic-bezier(.45,.05,.25,1),opacity .85s ease;will-change:transform,opacity;opacity:0;pointer-events:none}
 .page.on{opacity:1;pointer-events:auto}
@@ -46,7 +46,19 @@ body{margin:0;background:radial-gradient(120% 90% at 50% 40%,var(--bg2),var(--bg
 .page>img{width:100%;height:100%;display:block;-webkit-user-drag:none;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
 #p1,#p2,#p3,#p4{transform-origin:50% 79.55%}
 </style>
-<main class="stage">
+<main class="stage" style="gap:12px">
+<style>
+.dal{width:min(56%,280px);height:auto;color:#a9b89c;opacity:0;animation:fade 1.2s ease .4s forwards;margin-bottom:-8px}
+.ayet{margin:0;max-width:40ch;padding:0 16px;text-align:center;opacity:0;animation:fade 1.2s ease 2.4s forwards}
+.ayet::before{content:"";display:block;width:56px;height:1px;margin:0 auto 10px;background:currentColor;opacity:.35}
+.ayet q{display:block;quotes:"“" "”";font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-style:italic;font-size:13px;line-height:1.55;letter-spacing:.02em;color:var(--soft);text-wrap:balance}
+.ayet cite{display:block;margin-top:6px;font-style:normal;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);opacity:.75}
+.share{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;margin:8px 0 4px;padding:10px 20px;border:1px solid rgba(201,212,195,.45);border-radius:999px;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);opacity:0;animation:fade 1.2s ease 2.8s forwards;transition:background .3s}
+.share svg{width:17px;height:17px}
+.share:hover{background:rgba(201,212,195,.1)}
+.share:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+</style>
+<svg class="dal" viewBox="-190 -36 380 56" aria-hidden="true"><g><path d="M-14,4 Q-90,10 -178,-14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="-34.6" cy="12.0" rx="11.7" ry="3.3" transform="rotate(139.3 -34.6 12.0)" fill="currentColor" opacity="0.6"/><ellipse cx="-48.7" cy="-1.3" rx="11.3" ry="3.2" transform="rotate(217.3 -48.7 -1.3)" fill="currentColor" opacity="0.85"/><ellipse cx="-62.6" cy="11.3" rx="10.9" ry="3.1" transform="rotate(-216.7 -62.6 11.3)" fill="currentColor" opacity="0.6"/><ellipse cx="-57.2" cy="-0.2" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-76.2" cy="-2.1" rx="10.5" ry="3.0" transform="rotate(-138.8 -76.2 -2.1)" fill="currentColor" opacity="0.85"/><ellipse cx="-91.3" cy="8.7" rx="10.2" ry="2.9" transform="rotate(-212.9 -91.3 8.7)" fill="currentColor" opacity="0.6"/><ellipse cx="-104.5" cy="-4.6" rx="9.8" ry="2.8" transform="rotate(-135.1 -104.5 -4.6)" fill="currentColor" opacity="0.85"/><ellipse cx="-101.5" cy="6.7" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-120.6" cy="4.3" rx="9.4" ry="2.7" transform="rotate(-209.4 -120.6 4.3)" fill="currentColor" opacity="0.6"/><ellipse cx="-133.7" cy="-9.0" rx="9.0" ry="2.6" transform="rotate(-131.7 -133.7 -9.0)" fill="currentColor" opacity="0.85"/><ellipse cx="-150.6" cy="-2.0" rx="8.6" ry="2.4" transform="rotate(-206.1 -150.6 -2.0)" fill="currentColor" opacity="0.6"/><ellipse cx="-145.1" cy="-11.3" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-163.7" cy="-15.2" rx="8.3" ry="2.3" transform="rotate(-128.6 -163.7 -15.2)" fill="currentColor" opacity="0.85"/><ellipse cx="-181.4" cy="-10.1" rx="7.9" ry="2.2" transform="rotate(-203.1 -181.4 -10.1)" fill="currentColor" opacity="0.6"/></g><g transform="scale(-1,1)"><path d="M-14,4 Q-90,10 -178,-14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="-34.6" cy="12.0" rx="11.7" ry="3.3" transform="rotate(139.3 -34.6 12.0)" fill="currentColor" opacity="0.6"/><ellipse cx="-48.7" cy="-1.3" rx="11.3" ry="3.2" transform="rotate(217.3 -48.7 -1.3)" fill="currentColor" opacity="0.85"/><ellipse cx="-62.6" cy="11.3" rx="10.9" ry="3.1" transform="rotate(-216.7 -62.6 11.3)" fill="currentColor" opacity="0.6"/><ellipse cx="-57.2" cy="-0.2" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-76.2" cy="-2.1" rx="10.5" ry="3.0" transform="rotate(-138.8 -76.2 -2.1)" fill="currentColor" opacity="0.85"/><ellipse cx="-91.3" cy="8.7" rx="10.2" ry="2.9" transform="rotate(-212.9 -91.3 8.7)" fill="currentColor" opacity="0.6"/><ellipse cx="-104.5" cy="-4.6" rx="9.8" ry="2.8" transform="rotate(-135.1 -104.5 -4.6)" fill="currentColor" opacity="0.85"/><ellipse cx="-101.5" cy="6.7" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-120.6" cy="4.3" rx="9.4" ry="2.7" transform="rotate(-209.4 -120.6 4.3)" fill="currentColor" opacity="0.6"/><ellipse cx="-133.7" cy="-9.0" rx="9.0" ry="2.6" transform="rotate(-131.7 -133.7 -9.0)" fill="currentColor" opacity="0.85"/><ellipse cx="-150.6" cy="-2.0" rx="8.6" ry="2.4" transform="rotate(-206.1 -150.6 -2.0)" fill="currentColor" opacity="0.6"/><ellipse cx="-145.1" cy="-11.3" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-163.7" cy="-15.2" rx="8.3" ry="2.3" transform="rotate(-128.6 -163.7 -15.2)" fill="currentColor" opacity="0.85"/><ellipse cx="-181.4" cy="-10.1" rx="7.9" ry="2.2" transform="rotate(-203.1 -181.4 -10.1)" fill="currentColor" opacity="0.6"/></g><circle cx="0" cy="4" r="2.2" fill="currentColor"/></svg>
 <div class="card" id="card">
 <div class="page" id="p1"><img src="p1.webp" alt="Davetiye ön yüzü: pastel mavi-yeşil zeminde beyaz güller, ortasında M ve F monogramı" draggable="false"></div>
 <div class="page" id="p2"><img src="p2.webp" alt="" draggable="false">
@@ -174,8 +186,10 @@ body{margin:0;background:radial-gradient(120% 90% at 50% 40%,var(--bg2),var(--bg
 <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 <button type="button" id="next" aria-label="Sonraki sayfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 </div>
-<p class="hint" id="hint">Davetiyeyi açmak için yelpazeye dokunun</p>
+<p class="hint" id="hint">Sağ tarafa dokunarak davetiyeyi açın</p>
 <p class="soz">Bir ömür sürecek mutluluğumuzun ilk gününde sizleri de yanımızda görmek isteriz.</p>
+<blockquote class="ayet"><q>Kendileriyle huzura kavuşasınız diye size kendi türünüzden eşler yaratması ve aranıza sevgi ve merhamet koyması da O’nun ayetlerindendir.</q><cite>Rûm Sûresi · 21</cite></blockquote>
+<a class="share" id="share" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.6z"></path><path d="M9.2 8.6c-.3.9 0 2.3 1.4 3.8s2.9 2 3.8 1.6l.7-1.1-1.6-.9-.7.6c-.7-.3-1.5-1.1-1.8-1.8l.6-.7-.9-1.6z"></path></svg>Davetiyeyi Paylaş</a>
 <p class="sr" aria-live="polite" id="live"></p>
 </main>
 <!-- Yazı tipi: Coco Gothic, Zetafonts (zetafonts.com) — kişisel kullanım lisansı -->
@@ -188,6 +202,9 @@ document.getElementById('yol').href='https://www.google.com/maps/search/?api=1&q
 document.getElementById('tkv').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("Merve & Fatih Düğünü")+'&dates=20270123T160000Z/20270123T200000Z&location='+encodeURIComponent(VENUE+', '+ADDR)+'&details='+encodeURIComponent("Merve & Fatih'in düğününe davetlisiniz. 23 Ocak 2027 Cumartesi, saat 19.00.");
 const kop=document.getElementById('kop'),kopT=document.getElementById('kopT');
 kop.addEventListener('click',async e=>{e.stopPropagation();try{await navigator.clipboard.writeText(VENUE+', '+ADDR);kopT.textContent='Kopyalandı';}catch(err){kopT.textContent='Kopyalanamadı';}setTimeout(()=>{kopT.textContent='Adresi Kopyala';},2500);});
+const SITE='https://merve-ile-fatihin-dugunu.github.io/?v=2';
+const shareTxt="Merve & Fatih'in düğününe davetlisiniz 🤍\n23 Ocak 2027 Cumartesi, 19.00 · İkonia Garden, Konya\n\n"+SITE;
+const shareA=document.getElementById('share');shareA.href='https://wa.me/?text='+encodeURIComponent(shareTxt);shareA.target='_blank';shareA.rel='noopener';
 const WA='905389368542';
 const rf=document.getElementById('rf'),ks=document.getElementById('ks'),stp=document.getElementById('stp'),ad=document.getElementById('ad'),st=document.getElementById('st');
 let kisi=1;const setK=v=>{kisi=Math.min(20,Math.max(1,v));ks.textContent=kisi;};
