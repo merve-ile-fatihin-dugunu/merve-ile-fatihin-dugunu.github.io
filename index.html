@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merve &amp; Fatih Düğün Davetiyesi</title>
 <meta name="description" content="23 Ocak 2027 Cumartesi, saat 19.00 · İkonia Garden Düğün ve Kongre Merkezi, Meram/Konya">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#141c17">
 <meta name="claude:search" content="Yelpaze biçiminde dört sayfalı online düğün davetiyesi. Pastel mavi-yeşil, beyaz gül desenli monogramlı ön yüz, davet bilgilerinin yazılı olduğu sayfa ve geri sayım, yol tarifi ile takvime ekle düğmelerinin bulunduğu üçüncü sayfa ve WhatsApp'a mesaj olarak giden katılım formunun bulunduğu dördüncü sayfa; sayfalar yelpaze sapı etrafında dönerek tam bir tur tamamlar.">
 <link rel="preload" href="coco-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;600&family=Great+Vibes&family=Pinyon+Script&family=Sacramento&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Great+Vibes&family=Pinyon+Script&family=Sacramento&display=swap">
 <style>
 /* VOICE: zarif, sakin, törensel
    IDEA: elde tutulan yelpaze davetiye; üç sayfa sapın etrafında dönerek bir tam tur tamamlar
@@ -39,7 +39,7 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 <body>
 <style>
 .stage{width:min(94vw,660px,calc((100vh - 400px) * 1.3333));width:min(94vw,660px,calc((100svh - 400px) * 1.3333));display:flex;flex-direction:column;align-items:center;gap:16px}
-.card{position:relative;width:100%;aspect-ratio:1408/1056;cursor:pointer;touch-action:pan-y;container-type:inline-size;user-select:none}
+.card{position:relative;width:100%;aspect-ratio:1408/1056;cursor:pointer;touch-action:pan-y pinch-zoom;container-type:inline-size;user-select:none}
 .page{position:absolute;inset:0;transition:transform 1.15s cubic-bezier(.45,.05,.25,1),opacity .85s ease;will-change:transform,opacity;opacity:0;pointer-events:none}
 .page.on{opacity:1;pointer-events:auto}
 .page.instant{transition:none}
@@ -59,6 +59,67 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 </style>
 <button class="muz" id="muz" type="button" aria-pressed="false" aria-label="Fon müziğini aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="sl" d="M3 3l18 18"/></svg></button>
 <audio id="fon" src="fon.mp3" loop preload="auto" playsinline></audio>
+<style>
+.aa{all:unset;z-index:20;position:fixed;top:max(12px,env(safe-area-inset-top));right:62px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--soft);border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:500;font-size:16px;letter-spacing:.02em;opacity:0;animation:fade 1s ease 1s forwards}
+.aa:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+.aa::after{content:"Büyüt";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font-size:9px;font-weight:400;letter-spacing:.06em;color:var(--soft);opacity:.8;white-space:nowrap;pointer-events:none}
+#oku{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;color:var(--bordo);overflow:auto}
+#oku::backdrop{background:rgba(0,0,0,.7)}
+#oku .kt{box-sizing:border-box;width:min(94vw,520px);margin:max(14px,env(safe-area-inset-top)) auto 24px;background:#faf9f6;border-radius:16px;padding:26px 22px 22px;position:relative;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:400;font-size:18px;line-height:1.5;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#oku[open] .kt{animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+#oku .x{all:unset;cursor:pointer;position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;font-size:28px;line-height:1;color:var(--bordo)}
+#oku .x:focus-visible{outline:2px solid var(--bordo)}
+#oku h2{margin:4px 0 0;font:400 46px/1.15 "Pinyon Script","Great Vibes",cursive}
+#oku .ust{margin:8px 0 0;font-size:15px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+#oku .aile{margin:10px 0 0;font-size:15px;letter-spacing:.06em;text-transform:uppercase;line-height:1.6}
+#oku .mes{margin:12px 0 0}
+#oku hr{border:0;height:1px;background:currentColor;opacity:.25;margin:18px auto;width:60%}
+#oku .bas{margin:0;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+#oku .deg{margin:4px 0 0;font-size:21px;font-weight:500;line-height:1.4}
+#oku .alt{margin:2px 0 0;font-size:17px}
+#oku .ak{display:grid;gap:10px;margin-top:6px}
+#oku .ak a,#oku .ak button,#oku .gon{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 16px;border-radius:999px;border:1.5px solid var(--bordo);font-size:17px;font-weight:500;color:var(--bordo)}
+#oku .ak a:focus-visible,#oku .ak button:focus-visible,#oku .gon:focus-visible{outline:2px solid var(--bordo);outline-offset:3px}
+#oku .gon{background:var(--bordo);color:#fff;width:100%;margin-top:4px}
+#oku .bf{display:grid;gap:12px;text-align:left;margin-top:8px}
+#oku .bf label.t{display:block;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+#oku .bf input[type=text]{box-sizing:border-box;width:100%;font-family:Jost,"Century Gothic",Futura,sans-serif;font-size:18px;color:#222;background:#fff;border:1.5px solid rgba(0,0,0,.3);border-radius:12px;padding:12px 14px;outline:none}
+#oku .bf input[type=text]:focus{border-color:var(--bordo)}
+#oku .bseg{display:flex;gap:8px}
+#oku .bseg label{flex:1;position:relative}
+#oku .bseg input{position:absolute;opacity:0}
+#oku .bseg span{display:block;text-align:center;padding:12px 6px;border:1.5px solid var(--bordo);border-radius:999px;font-size:17px;cursor:pointer}
+#oku .bseg input:checked+span{background:var(--bordo);color:#fff}
+#oku .bseg input:focus-visible+span{outline:2px solid var(--bordo);outline-offset:2px}
+#oku .bstp{display:flex;align-items:center;gap:16px}
+#oku .bstp button{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--bordo);display:grid;place-items:center;font-size:24px}
+#oku .bstp button:focus-visible{outline:2px solid var(--bordo)}
+#oku .bstp output{font-size:22px;font-weight:500;min-width:4ch;text-align:center}
+#oku .bst{min-height:22px;margin:4px 0 0;text-align:center;font-size:16px}
+</style>
+<button class="aa" id="aa" type="button" aria-label="Davetiyeyi büyük yazıyla oku" aria-haspopup="dialog">Aa</button>
+<dialog id="oku" aria-labelledby="okuT"><div class="kt"><button type="button" class="x" id="okuX" aria-label="Kapat">×</button>
+<h2 id="okuT">Merve <span style="font-family:'Great Vibes',cursive;font-size:.85em">&amp;</span> Fatih</h2>
+<p class="ust">Düğünümüze davetlisiniz</p>
+<p class="aile">Serpil &amp; Veysel Ergin<br>Azize &amp; Osman Dilcioğlu</p>
+<hr><p class="bas">Kız evi</p><p class="alt">Havzan Mah. Güzelbahçe Konutları No:20<br>İç Kapı No:11, Meram / Konya</p>
+<p class="bas" style="margin-top:12px">Erkek evi</p><p class="alt">Çatalhöyük Mh. Taşdelen Sk. No:7/A<br>Karatay / Konya</p>
+<p class="mes">Hayatımızı birleştirdiğimiz bu mutlu günümüzde sizleri de aramızda görmekten mutluluk duyarız.</p>
+<hr><p class="bas">Ne zaman</p><p class="deg">23 Ocak 2027, Cumartesi</p><p class="alt">Düğün saati: 19.00</p><p class="alt">Gelin alma: 16.00</p>
+<hr><p class="bas">Nerede</p><p class="deg">İkonia Garden<br>Düğün ve Kongre Merkezi</p><p class="alt">Lalebahçe Mah. Harmancık Sk. No:22<br>Meram / Konya</p>
+<hr><p class="bas">Düğünümüze kalan</p><p class="deg" id="okuCd">–</p>
+<div class="ak"><a id="okuYol" target="_blank" rel="noopener">Yol Tarifi</a><a id="okuTkv" target="_blank" rel="noopener">Takvime Ekle</a><button type="button" id="okuKop">Adresi Kopyala</button></div>
+<hr><p class="bas">Katılım bildirimi</p>
+<form class="bf" id="bf" novalidate>
+<div><label class="t" for="bad">Adınız Soyadınız</label><input type="text" id="bad" autocomplete="name"></div>
+<div class="bseg" role="radiogroup" aria-label="Katılım durumu"><label><input type="radio" name="bkat" value="1" checked><span>Katılıyorum</span></label><label><input type="radio" name="bkat" value="0"><span>Katılamıyorum</span></label></div>
+<div id="bkisiW"><span class="t" style="display:block;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">Kişi sayısı</span><div class="bstp" role="group" aria-label="Kişi sayısı"><button type="button" id="bksm" aria-label="Azalt">−</button><output id="bks" aria-live="polite">1 kişi</output><button type="button" id="bksp" aria-label="Artır">+</button></div></div>
+<div><label class="t" for="bnot">Notunuz / tebrik mesajınız</label><input type="text" id="bnot"></div>
+<button type="submit" class="gon">WhatsApp ile Gönder</button>
+<p class="bst" id="bst" role="status"></p>
+</form>
+</div></dialog>
 
 <style>
 .dal{width:min(56%,280px);height:auto;color:#a9b89c;opacity:0;animation:fade 1.2s ease .4s forwards;margin-bottom:-8px}
@@ -75,52 +136,56 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 </style>
 <svg class="dal" viewBox="-190 -36 380 56" aria-hidden="true"><g><path d="M-14,4 Q-90,10 -178,-14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="-34.6" cy="12.0" rx="11.7" ry="3.3" transform="rotate(139.3 -34.6 12.0)" fill="currentColor" opacity="0.6"/><ellipse cx="-48.7" cy="-1.3" rx="11.3" ry="3.2" transform="rotate(217.3 -48.7 -1.3)" fill="currentColor" opacity="0.85"/><ellipse cx="-62.6" cy="11.3" rx="10.9" ry="3.1" transform="rotate(-216.7 -62.6 11.3)" fill="currentColor" opacity="0.6"/><ellipse cx="-57.2" cy="-0.2" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-76.2" cy="-2.1" rx="10.5" ry="3.0" transform="rotate(-138.8 -76.2 -2.1)" fill="currentColor" opacity="0.85"/><ellipse cx="-91.3" cy="8.7" rx="10.2" ry="2.9" transform="rotate(-212.9 -91.3 8.7)" fill="currentColor" opacity="0.6"/><ellipse cx="-104.5" cy="-4.6" rx="9.8" ry="2.8" transform="rotate(-135.1 -104.5 -4.6)" fill="currentColor" opacity="0.85"/><ellipse cx="-101.5" cy="6.7" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-120.6" cy="4.3" rx="9.4" ry="2.7" transform="rotate(-209.4 -120.6 4.3)" fill="currentColor" opacity="0.6"/><ellipse cx="-133.7" cy="-9.0" rx="9.0" ry="2.6" transform="rotate(-131.7 -133.7 -9.0)" fill="currentColor" opacity="0.85"/><ellipse cx="-150.6" cy="-2.0" rx="8.6" ry="2.4" transform="rotate(-206.1 -150.6 -2.0)" fill="currentColor" opacity="0.6"/><ellipse cx="-145.1" cy="-11.3" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-163.7" cy="-15.2" rx="8.3" ry="2.3" transform="rotate(-128.6 -163.7 -15.2)" fill="currentColor" opacity="0.85"/><ellipse cx="-181.4" cy="-10.1" rx="7.9" ry="2.2" transform="rotate(-203.1 -181.4 -10.1)" fill="currentColor" opacity="0.6"/></g><g transform="scale(-1,1)"><path d="M-14,4 Q-90,10 -178,-14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="-34.6" cy="12.0" rx="11.7" ry="3.3" transform="rotate(139.3 -34.6 12.0)" fill="currentColor" opacity="0.6"/><ellipse cx="-48.7" cy="-1.3" rx="11.3" ry="3.2" transform="rotate(217.3 -48.7 -1.3)" fill="currentColor" opacity="0.85"/><ellipse cx="-62.6" cy="11.3" rx="10.9" ry="3.1" transform="rotate(-216.7 -62.6 11.3)" fill="currentColor" opacity="0.6"/><ellipse cx="-57.2" cy="-0.2" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-76.2" cy="-2.1" rx="10.5" ry="3.0" transform="rotate(-138.8 -76.2 -2.1)" fill="currentColor" opacity="0.85"/><ellipse cx="-91.3" cy="8.7" rx="10.2" ry="2.9" transform="rotate(-212.9 -91.3 8.7)" fill="currentColor" opacity="0.6"/><ellipse cx="-104.5" cy="-4.6" rx="9.8" ry="2.8" transform="rotate(-135.1 -104.5 -4.6)" fill="currentColor" opacity="0.85"/><ellipse cx="-101.5" cy="6.7" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-120.6" cy="4.3" rx="9.4" ry="2.7" transform="rotate(-209.4 -120.6 4.3)" fill="currentColor" opacity="0.6"/><ellipse cx="-133.7" cy="-9.0" rx="9.0" ry="2.6" transform="rotate(-131.7 -133.7 -9.0)" fill="currentColor" opacity="0.85"/><ellipse cx="-150.6" cy="-2.0" rx="8.6" ry="2.4" transform="rotate(-206.1 -150.6 -2.0)" fill="currentColor" opacity="0.6"/><ellipse cx="-145.1" cy="-11.3" rx="2.6" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><ellipse cx="-163.7" cy="-15.2" rx="8.3" ry="2.3" transform="rotate(-128.6 -163.7 -15.2)" fill="currentColor" opacity="0.85"/><ellipse cx="-181.4" cy="-10.1" rx="7.9" ry="2.2" transform="rotate(-203.1 -181.4 -10.1)" fill="currentColor" opacity="0.6"/></g><circle cx="0" cy="4" r="2.2" fill="currentColor"/></svg>
 <div class="card" id="card">
-<div class="page" id="p1"><img src="p1.webp" alt="Davetiye ön yüzü: pastel mavi-yeşil zeminde beyaz güller, ortasında M ve F monogramı" draggable="false"></div>
-<div class="page" id="p2"><img src="p2.webp" alt="" draggable="false">
+<div class="page" id="p1"><img src="p1b.webp" alt="Davetiye ön yüzü: pastel mavi-yeşil zeminde beyaz güller, ortasında M ve F monogramı" draggable="false"></div>
+<div class="page" id="p2"><img src="p2b.webp" alt="" draggable="false">
 <style>
-.in2{position:absolute;left:14%;right:14%;top:10%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--bordo);font-family:"Coco Gothic",Jost,Futura,"Century Gothic",sans-serif}
-.nm{margin:0;font-family:"Pinyon Script","Great Vibes",cursive;font-weight:400;font-size:7.4cqw;line-height:1.15;letter-spacing:.01em}
+.in2{position:absolute;left:14%;right:14%;top:7.6%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--bordo);font-family:"Coco Gothic",Jost,Futura,"Century Gothic",sans-serif}
+.nm{margin:0;font-family:"Pinyon Script","Great Vibes",cursive;font-weight:400;font-size:7.7cqw;line-height:1.05;letter-spacing:.01em}
 .nm span{font-family:"Great Vibes",cursive;font-size:6.2cqw;padding:0 1.4cqw;position:relative;top:.3cqw;opacity:.85}
-.fam{display:flex;gap:7cqw;margin-top:.6cqw;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:1.45cqw;letter-spacing:.12em;text-transform:uppercase;line-height:1.2}
-.fam span{white-space:nowrap}
-.dv{margin:1.6cqw 0 0;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-weight:400;font-size:1.75cqw;letter-spacing:.32em;line-height:1.2}
-.msg{margin:1.4cqw 0 0;max-width:42cqw;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:1.6cqw;line-height:1.6;text-wrap:balance}
-.inf{display:flex;align-items:stretch;gap:2.6cqw;margin-top:2cqw}
+.fam{display:flex;gap:4.5cqw;margin-top:.5cqw;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:400;font-size:1.75cqw;letter-spacing:.07em;text-transform:uppercase;line-height:1.2}
+.fam .fc{display:flex;flex-direction:column;align-items:center;gap:.35cqw}
+.fam .fc>span:first-child{white-space:nowrap}
+.fam .fa{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:400;font-size:1.5cqw;letter-spacing:0;text-transform:none;line-height:1.3;opacity:.92}
+.fam .fa b{font-weight:500}
+.dv{margin:1.1cqw 0 0;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:500;font-size:2.05cqw;letter-spacing:.2em;line-height:1.2}
+.msg{margin:.8cqw 0 0;max-width:50cqw;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:400;font-size:1.95cqw;line-height:1.45;text-wrap:balance}
+.inf{display:flex;align-items:stretch;gap:2.8cqw;margin-top:1.1cqw}
 .inf>div{display:flex;flex-direction:column;justify-content:center;gap:.35cqw}
-.inf .l{align-items:center;text-align:center;width:20cqw}.inf .r{align-items:center;text-align:center;width:27cqw}
+.inf .l{align-items:center;text-align:center;width:max-content}.inf .r{align-items:center;text-align:center;width:max-content}
 .inf .bar{width:.1cqw;background:var(--bordo);opacity:.55;padding:0}
-.big{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-weight:400;font-size:2.2cqw;letter-spacing:.08em;line-height:1.2;white-space:nowrap}
-.sm{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:1.45cqw;letter-spacing:.04em;line-height:1.4}
+.big{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:500;font-size:2.6cqw;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.sm{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:400;font-size:1.72cqw;letter-spacing:0;line-height:1.35}
 .big .n,.sm .n{font-family:inherit}
+.inf .l .big{font-size:2.2cqw;letter-spacing:.02em}
 </style>
 <div class="in2">
 <h1 class="nm">Merve<span>&amp;</span>Fatih</h1>
-<div class="fam"><span>Serpil &amp; Veysel Ergin</span><span>Azize &amp; Osman Dilcioğlu</span></div>
+<div class="fam"><div class="fc"><span>Serpil &amp; Veysel Ergin</span><span class="fa"><b>Kız Evi:</b> Havzan Mah. Güzelbahçe Konutları<br>No:20 İç Kapı No:11, Meram / Konya</span></div><div class="fc"><span>Azize &amp; Osman Dilcioğlu</span><span class="fa"><b>Erkek Evi:</b> Çatalhöyük Mh. Taşdelen Sk.<br>No:7/A, Karatay / Konya</span></div></div>
 <p class="dv">DÜĞÜNÜMÜZE DAVETLİSİNİZ</p>
 <p class="msg">Hayatımızı birleştirdiğimiz bu mutlu günümüzde sizleri de aramızda görmekten mutluluk duyarız.</p>
 <div class="inf">
-<div class="l"><span class="big"><span class="n">23</span> Ocak <span class="n">2027</span></span><span class="big">Cumartesi · <span class="n">19.00</span></span><span class="sm">Gelin alma <span class="n">16.00</span></span></div>
+<div class="l"><span class="big"><span class="n">23</span> Ocak <span class="n">2027</span></span><span class="big">Cumartesi · <span class="n">19.00</span></span><span class="big">Gelin alma · <span class="n">16.00</span></span></div>
 <div class="bar"></div>
 <div class="r"><span class="big">İkonia Garden</span><span class="sm">Düğün ve Kongre Merkezi</span><span class="sm">Lalebahçe Mah. Harmancık Sk.</span><span class="sm">No:22, Meram / Konya</span></div>
 </div>
 </div>
 </div>
-<div class="page" id="p3"><img src="p3.webp" alt="" draggable="false">
+<div class="page" id="p3"><img src="p3b.webp" alt="" draggable="false">
 <style>
 .arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.arc text{font-family:Jost,"Century Gothic",sans-serif;font-weight:300;letter-spacing:12px;font-size:40px;fill:var(--bordo)}
+.arc text{font-family:Jost,"Century Gothic",sans-serif;font-weight:400;letter-spacing:9px;font-size:47px;fill:var(--bordo)}
 .in3{position:absolute;left:18%;right:18%;top:24%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--bordo);font-family:"Coco Gothic",Jost,Futura,"Century Gothic",sans-serif}
 .cd{display:flex;gap:2.2cqw}
 .cd div{width:10cqw;height:10cqw;border-radius:50%;border:.1cqw solid var(--bordo);background:rgba(250,251,247,.45);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.cd b{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-weight:200;font-size:4cqw;line-height:1;font-variant-numeric:tabular-nums}
+.cd b{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:4.2cqw;line-height:1;font-variant-numeric:tabular-nums}
 .cd b.tick{animation:tk .9s ease}
 @keyframes tk{0%{opacity:.15;transform:translateY(-.4cqw)}100%{opacity:1;transform:none}}
-.cd span{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:1.15cqw;letter-spacing:.18em;text-transform:uppercase;margin-top:.4cqw}
+.cd span{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:500;font-size:1.5cqw;letter-spacing:.1em;text-transform:uppercase;margin-top:.4cqw}
 .orn{display:flex;align-items:center;gap:1.4cqw;margin:1.3cqw 0}
 .orn i{width:14cqw;height:.1cqw;background:var(--bordo);opacity:.5}
 .orn img{width:5.6cqw;height:5.6cqw;object-fit:contain}
-.acts{display:flex;gap:1.6cqw;margin-top:.2cqw}
-.acts a,.acts button{all:unset;cursor:pointer;width:12cqw;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:.5cqw;color:var(--bordo);font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:1.4cqw;letter-spacing:.06em;line-height:1.2;text-align:center}
+.acts{display:flex;gap:.8cqw;margin-top:.2cqw}
+.acts a,.acts button{all:unset;cursor:pointer;width:14.5cqw;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:.5cqw;color:var(--bordo);font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:500;font-size:1.8cqw;letter-spacing:.02em;line-height:1.2;text-align:center}
 .acts .ring{width:5.4cqw;height:5.4cqw;border-radius:50%;border:.1cqw solid var(--bordo);display:grid;place-items:center;transition:background .3s,color .3s}
 .acts .ring svg{width:2.9cqw;height:2.9cqw}
 .acts a:hover .ring,.acts button:hover .ring{background:var(--bordo);color:#f6f8f2}
@@ -138,7 +203,7 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 </div>
 </div>
 </div>
-<div class="page" id="p4"><img src="p3.webp" alt="" draggable="false">
+<div class="page" id="p4"><img src="p3b.webp" alt="" draggable="false">
 <style>
 .rf{position:absolute;left:21%;right:21%;top:8.2%;display:flex;flex-direction:column;align-items:center;gap:1.3cqw;color:var(--bordo);font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;cursor:default}
 .rf h2{margin:0 0 .2cqw;font:400 6.4cqw/1.05 "Pinyon Script","Great Vibes",cursive}
@@ -286,8 +351,33 @@ card.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,
 card.addEventListener('click',e=>{if(swiped){swiped=false;return;}if(e.target.closest('a,button,input,label,form'))return;const r=card.getBoundingClientRect();go(e.clientX<r.left+r.width/2?-1:1);});
 document.getElementById('next').addEventListener('click',()=>go(1));
 document.getElementById('prev').addEventListener('click',()=>go(-1));
-document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
+document.addEventListener('keydown',e=>{if(document.getElementById('oku').open)return;if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
 }
+
+
+
+const KIND='dugun';
+(()=>{const TG=new Date(KIND==='dugun'?'2027-01-23T19:00:00+03:00':'2027-01-16T19:00:00+03:00');const oku=document.getElementById('oku'),aa=document.getElementById('aa'),cd=document.getElementById('okuCd');let t;
+const say=()=>{const ms=TG-Date.now();if(ms<=0){cd.textContent='Bugün!';return;}const g=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),d=Math.floor(ms%36e5/6e4);cd.textContent=g+' gün '+h+' saat '+d+' dakika';};
+aa.addEventListener('click',e=>{e.stopPropagation();document.getElementById('okuYol').href=document.getElementById('yol').href;document.getElementById('okuTkv').href=document.getElementById('tkv').href;say();clearInterval(t);t=setInterval(say,30000);if(oku.showModal)oku.showModal();else oku.setAttribute('open','');});
+document.getElementById('okuX').addEventListener('click',()=>oku.close());
+oku.addEventListener('click',e=>{if(e.target===oku)oku.close();});
+oku.addEventListener('close',()=>clearInterval(t));
+document.getElementById('okuKop').addEventListener('click',e=>{const b=e.currentTarget;const k=document.getElementById('kop');k.click();const o=b.textContent;b.textContent='Kopyalandı ✓';setTimeout(()=>b.textContent=o,1800);});
+const bf=document.getElementById('bf'),bks=document.getElementById('bks'),bad=document.getElementById('bad'),bst=document.getElementById('bst');let bk=1;
+const bset=v=>{bk=Math.min(20,Math.max(1,v));bks.textContent=bk+' kişi';};
+document.getElementById('bksm').addEventListener('click',()=>bset(bk-1));document.getElementById('bksp').addEventListener('click',()=>bset(bk+1));
+bf.addEventListener('change',()=>{document.getElementById('bkisiW').style.display=bf.bkat.value==='0'?'none':'';});
+bf.addEventListener('submit',e=>{e.preventDefault();const n=bad.value.trim();if(!n){bst.textContent='Lütfen adınızı ve soyadınızı yazın.';bad.focus();return;}
+ const gel=bf.bkat.value==='1',nt=document.getElementById('bnot').value.trim();
+ let m='Merhaba Merve & Fatih 🤍\n23 Ocak 2027 düğününüz için katılım bildirimim:\n\nAd Soyad: '+n+'\nKatılım: '+(gel?'Katılıyorum ('+bk+' kişi)':'Maalesef katılamıyorum');if(nt)m+='\nNot: '+nt;
+ const url='https://wa.me/905389368542?text='+encodeURIComponent(m);const w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(_){}}else location.href=url;
+ bst.textContent=(gel?'Teşekkürler, görüşmek üzere 🤍':'Teşekkürler, sizi özleyeceğiz 🤍')+' WhatsApp\'ta göndermeyi unutmayın.';});
+})();
+
+(()=>{const inf=document.querySelector('#p2 .inf'),bar=document.querySelector('#p2 .bar'),in2=document.querySelector('#p2 .in2');if(!inf||!bar||!in2)return;
+const hizala=()=>{inf.style.transform='';const pg=in2.offsetParent;if(!pg)return;const c=in2.offsetLeft+bar.offsetLeft+bar.offsetWidth/2;const d=pg.offsetWidth/2-c;inf.style.transform=Math.abs(d)>.3?'translateX('+d.toFixed(2)+'px)':'';};
+hizala();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hizala);addEventListener('load',hizala);addEventListener('resize',hizala);})();
 </script>
 </body>
 </html>
