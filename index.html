@@ -48,10 +48,25 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 </style>
 <main class="stage" style="gap:12px">
 <style>
+.muz{all:unset;z-index:20;position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--soft);border:1px solid rgba(201,212,195,.35);background:rgba(20,28,23,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;animation:fade 1s ease 1s forwards}
+.muz svg{width:19px;height:19px}
+.muz .sl{opacity:0;transition:opacity .3s}
+.muz[aria-pressed="false"] .sl{opacity:1}
+.muz[aria-pressed="true"] svg{animation:nabiz 2.4s ease-in-out infinite}
+@keyframes nabiz{50%{transform:scale(1.08)}}
+.muz:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.muz[aria-pressed="true"] svg{animation:none}}
+</style>
+<button class="muz" id="muz" type="button" aria-pressed="false" aria-label="Fon müziğini aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="sl" d="M3 3l18 18"/></svg></button>
+<audio id="fon" src="fon.mp3" loop preload="auto" playsinline></audio>
+
+<style>
 .dal{width:min(56%,280px);height:auto;color:#a9b89c;opacity:0;animation:fade 1.2s ease .4s forwards;margin-bottom:-8px}
 .ayet{margin:0;max-width:40ch;padding:0 16px;text-align:center;opacity:0;animation:fade 1.2s ease 2.4s forwards}
 .ayet::before{content:"";display:block;width:56px;height:1px;margin:0 auto 10px;background:currentColor;opacity:.35}
 .ayet q{display:block;quotes:"“" "”";font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-style:italic;font-size:13px;line-height:1.55;letter-spacing:.02em;color:var(--soft);text-wrap:balance}
+#ayetIn{transition:opacity .6s ease}
+#ayetIn.out{opacity:0}
 .ayet cite{display:block;margin-top:6px;font-style:normal;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);opacity:.75}
 .share{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;margin:8px 0 4px;padding:10px 20px;border:1px solid rgba(201,212,195,.45);border-radius:999px;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);opacity:0;animation:fade 1.2s ease 2.8s forwards;transition:background .3s}
 .share svg{width:17px;height:17px}
@@ -125,44 +140,44 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 </div>
 <div class="page" id="p4"><img src="p3.webp" alt="" draggable="false">
 <style>
-.rf{position:absolute;left:24%;right:24%;top:8.5%;display:flex;flex-direction:column;align-items:center;gap:1.25cqw;color:var(--bordo);font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;cursor:default}
-.rf h2{margin:0;font:400 5.6cqw/1.1 "Pinyon Script","Great Vibes",cursive}
-.rf .lb{display:block;font-size:1.2cqw;letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin:0 0 .35cqw;text-align:center}
-.rf .row{width:100%}
-.rf input[type=text]{width:100%;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:2.5cqw;color:var(--bordo);background:rgba(250,251,247,.5);border:.12cqw solid rgba(62,72,48,.45);border-radius:.8cqw;padding:.9cqw 1.4cqw;outline:none;text-align:center;-webkit-appearance:none}
-.rf input[type=text]::placeholder{color:rgba(62,72,48,.5)}
-.rf input[type=text]:focus{border-color:var(--bordo);background:rgba(250,251,247,.8)}
+.rf{position:absolute;left:21%;right:21%;top:8.2%;display:flex;flex-direction:column;align-items:center;gap:1.3cqw;color:var(--bordo);font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;cursor:default}
+.rf h2{margin:0 0 .2cqw;font:400 6.4cqw/1.05 "Pinyon Script","Great Vibes",cursive}
+.rf .sr2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rf input[type=text]{display:block;width:100%;box-sizing:border-box;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-weight:400;font-size:3.3cqw;line-height:1.2;color:#2f3826;background:rgba(250,251,247,.62);border:.15cqw solid rgba(62,72,48,.5);border-radius:99cqw;padding:1.15cqw 2.4cqw;outline:none;text-align:center;-webkit-appearance:none}
+.rf input[type=text]::placeholder{color:rgba(47,56,38,.62)}
+.rf input[type=text]:focus{border-color:var(--bordo);background:rgba(250,251,247,.85)}
 .rf input.bad{border-color:#8a3a2a}
-.rf .two{display:flex;gap:1.6cqw;align-items:flex-end;width:100%}
-.rf .seg{display:flex;flex:1;border:.12cqw solid rgba(62,72,48,.45);border-radius:99cqw;overflow:hidden;background:rgba(250,251,247,.5)}
+.rf .two{display:flex;gap:1.4cqw;align-items:center;width:100%}
+.rf .seg{display:flex;flex:1;border:.15cqw solid rgba(62,72,48,.5);border-radius:99cqw;overflow:hidden;background:rgba(250,251,247,.62)}
 .rf .seg label{flex:1;position:relative;cursor:pointer}
 .rf .seg input{position:absolute;opacity:0;pointer-events:none}
-.rf .seg span{display:block;text-align:center;padding:.9cqw .4cqw;font-size:1.75cqw;letter-spacing:.04em;white-space:nowrap;transition:background .3s,color .3s}
+.rf .seg span{display:block;text-align:center;padding:1.15cqw .3cqw;font-size:2.65cqw;font-weight:400;white-space:nowrap;transition:background .3s,color .3s}
 .rf .seg input:checked+span{background:var(--bordo);color:#f5f7f1}
 .rf .seg input:focus-visible+span{outline:.3cqw solid var(--bordo);outline-offset:-.5cqw}
-.rf .stp{display:flex;align-items:center;gap:.8cqw;transition:opacity .3s}
+.rf .stp{display:flex;align-items:center;gap:.7cqw;transition:opacity .3s}
 .rf .stp.off{opacity:.3;pointer-events:none}
-.rf .stp button{all:unset;cursor:pointer;width:3.6cqw;height:3.6cqw;border-radius:50%;border:.12cqw solid rgba(62,72,48,.45);display:grid;place-items:center;font-size:2.2cqw;line-height:1;background:rgba(250,251,247,.5)}
+.rf .stp button{all:unset;cursor:pointer;width:4.6cqw;height:4.6cqw;border-radius:50%;border:.15cqw solid rgba(62,72,48,.5);display:grid;place-items:center;font-size:3cqw;line-height:1;background:rgba(250,251,247,.62)}
 .rf .stp button:focus-visible{outline:.3cqw solid var(--bordo)}
-.rf .stp output{font-size:2.8cqw;min-width:3cqw;text-align:center}
-.rf .kc{display:flex;flex-direction:column;align-items:center}
-.rf .send{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:1cqw;padding:1.1cqw 3.4cqw;border-radius:99cqw;background:var(--bordo);color:#f5f7f1;font-size:1.6cqw;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
-.rf .send svg{width:2.4cqw;height:2.4cqw}
+.rf .stp output{font-size:3cqw;font-weight:400;min-width:7.4cqw;text-align:center;white-space:nowrap}
+.rf .stp output small{font-size:2.3cqw;margin-left:.4cqw}
+.rf .nt{width:88%}
+.rf .send{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:1.1cqw;padding:1.3cqw 3.2cqw;border-radius:99cqw;background:var(--bordo);color:#f5f7f1;font-size:2.25cqw;font-weight:400;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.rf .send svg{width:3cqw;height:3cqw}
 .rf .send:focus-visible{outline:.3cqw solid var(--bordo);outline-offset:.4cqw}
-.rf .st{margin:-.3cqw 0 0;min-height:1.6cqw;max-width:40cqw;font-size:1.3cqw;line-height:1.45;letter-spacing:.03em;text-align:center;white-space:pre-line}
+.rf .st{margin:-.5cqw 0 0;min-height:1.6cqw;max-width:38cqw;font-size:1.75cqw;font-weight:400;line-height:1.4;text-align:center;white-space:pre-line}
 .rf .st.bad{color:#8a3a2a}
 </style>
 <form class="rf" id="rf" novalidate>
 <h2 id="rfT">Katılım Bildirimi</h2>
-<div class="row"><label class="lb" for="ad">Ad Soyad</label><input type="text" id="ad" autocomplete="name" enterkeyhint="next"></div>
+<label class="sr2" for="ad">Ad Soyad</label><input type="text" id="ad" placeholder="Adınız Soyadınız" autocomplete="name" enterkeyhint="next">
 <div class="two">
-<div class="row" style="flex:1"><span class="lb" id="katL">Katılım</span><div class="seg" role="radiogroup" aria-labelledby="katL">
+<div class="seg" role="radiogroup" aria-label="Katılım durumu">
 <label><input type="radio" name="kat" value="1" checked><span>Katılıyorum</span></label>
-<label><input type="radio" name="kat" value="0"><span>Katılamıyorum</span></label></div></div>
-<div class="kc"><span class="lb" id="ksL">Kişi</span><div class="stp" id="stp" role="group" aria-labelledby="ksL">
-<button type="button" id="ksm" aria-label="Kişi sayısını azalt">−</button><output id="ks" aria-live="polite">1</output><button type="button" id="ksp" aria-label="Kişi sayısını artır">+</button></div></div>
+<label><input type="radio" name="kat" value="0"><span>Katılamıyorum</span></label></div>
+<div class="stp" id="stp" role="group" aria-label="Kişi sayısı">
+<button type="button" id="ksm" aria-label="Kişi sayısını azalt">−</button><output id="ks" aria-live="polite"><span id="ksn">1</span><small>kişi</small></output><button type="button" id="ksp" aria-label="Kişi sayısını artır">+</button></div>
 </div>
-<div class="row"><label class="lb" for="not">Not / Tebrik Mesajınız</label><input type="text" id="not" enterkeyhint="send"></div>
+<label class="sr2" for="not">Not veya tebrik mesajınız</label><input type="text" id="not" class="nt" placeholder="Notunuz / tebrik mesajınız" enterkeyhint="send">
 <button type="submit" class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.6z"></path><path d="M9.2 8.6c-.3.9 0 2.3 1.4 3.8s2.9 2 3.8 1.6l.7-1.1-1.6-.9-.7.6c-.7-.3-1.5-1.1-1.8-1.8l.6-.7-.9-1.6z"></path></svg>WhatsApp ile Gönder</button>
 <p class="st" id="st" role="status"></p>
 </form>
@@ -188,7 +203,7 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 </div>
 <p class="hint" id="hint">Sağ tarafa dokunarak davetiyeyi açın</p>
 <p class="soz">Bir ömür sürecek mutluluğumuzun ilk gününde sizleri de yanımızda görmek isteriz.</p>
-<blockquote class="ayet"><q>Kendileriyle huzura kavuşasınız diye size kendi türünüzden eşler yaratması ve aranıza sevgi ve merhamet koyması da O’nun ayetlerindendir.</q><cite>Rûm Sûresi · 21</cite></blockquote>
+<blockquote class="ayet" aria-live="polite"><div id="ayetIn"><q id="ayetT">Kendileriyle huzura kavuşasınız diye size kendi türünüzden eşler yaratması ve aranıza sevgi ve merhamet koyması da O’nun ayetlerindendir.</q><cite id="ayetS">Rûm Sûresi · 21</cite></div></blockquote>
 <a class="share" id="share" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.6z"></path><path d="M9.2 8.6c-.3.9 0 2.3 1.4 3.8s2.9 2 3.8 1.6l.7-1.1-1.6-.9-.7.6c-.7-.3-1.5-1.1-1.8-1.8l.6-.7-.9-1.6z"></path></svg>Davetiyeyi Paylaş</a>
 <p class="sr" aria-live="polite" id="live"></p>
 </main>
@@ -202,12 +217,35 @@ document.getElementById('yol').href='https://www.google.com/maps/search/?api=1&q
 document.getElementById('tkv').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("Merve & Fatih Düğünü")+'&dates=20270123T160000Z/20270123T200000Z&location='+encodeURIComponent(VENUE+', '+ADDR)+'&details='+encodeURIComponent("Merve & Fatih'in düğününe davetlisiniz. 23 Ocak 2027 Cumartesi, saat 19.00.");
 const kop=document.getElementById('kop'),kopT=document.getElementById('kopT');
 kop.addEventListener('click',async e=>{e.stopPropagation();try{await navigator.clipboard.writeText(VENUE+', '+ADDR);kopT.textContent='Kopyalandı';}catch(err){kopT.textContent='Kopyalanamadı';}setTimeout(()=>{kopT.textContent='Adresi Kopyala';},2500);});
+const AYETLER=[
+ {t:'Kendileriyle huzura kavuşasınız diye size kendi türünüzden eşler yaratması ve aranıza sevgi ve merhamet koyması da O’nun ayetlerindendir.',s:'Rûm Sûresi · 21'},
+ {t:'Onlar sizin için, siz de onlar için birer elbisesiniz.',s:'Bakara Sûresi · 187'},
+ {t:'Sizi bir nefisten yaratan ve gönlünün huzura kavuşacağı eşini de ondan var eden Allah’tır.',s:'A’râf Sûresi · 189'},
+ {t:'Ey Rabbimiz! Eşlerimizi ve çocuklarımızı bize göz aydınlığı kıl ve bizi Allah’a karşı gelmekten sakınanlara önder eyle.',s:'Furkân Sûresi · 74'},
+ {t:'İbret alasınız diye her şeyi çift çift yaratmışızdır.',s:'Zâriyât Sûresi · 49'},
+ {t:'Sizi çiftler hâlinde yarattık.',s:'Nebe’ Sûresi · 8'}];
+for(let i=AYETLER.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[AYETLER[i],AYETLER[j]]=[AYETLER[j],AYETLER[i]];}
+const ayetIn=document.getElementById('ayetIn'),ayetT=document.getElementById('ayetT'),ayetS=document.getElementById('ayetS');let ayetC=-1,ayetTm;
+const setAyet=c=>{if(c===ayetC)return;const first=ayetC<0;ayetC=c;const a=AYETLER[c%AYETLER.length];
+  if(first){ayetT.textContent=a.t;ayetS.textContent=a.s;return;}
+  clearTimeout(ayetTm);ayetIn.classList.add('out');ayetTm=setTimeout(()=>{ayetT.textContent=a.t;ayetS.textContent=a.s;ayetIn.classList.remove('out');},600);};
+setAyet(0);
+const fon=document.getElementById('fon'),muz=document.getElementById('muz');let muzikIstendi=true,muzikBasladi=false,fadeT;
+try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(_){}
+const setMuzUI=on=>{muz.setAttribute('aria-pressed',on?'true':'false');muz.setAttribute('aria-label',on?'Fon müziğini kapat':'Fon müziğini aç');};
+const fadeTo=(v,ms,done)=>{clearInterval(fadeT);const s0=fon.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);try{fon.volume=s0+(v-s0)*k;}catch(_){}if(k>=1){clearInterval(fadeT);done&&done();}},40);};
+const muzikAc=()=>{try{fon.volume=0;}catch(_){}const p=fon.play();if(p&&p.then)p.then(()=>{setMuzUI(true);fadeTo(.6,2500);}).catch(()=>setMuzUI(false));else{setMuzUI(true);fadeTo(.6,2500);}};
+const muzikKapat=()=>{setMuzUI(false);fadeTo(0,600,()=>fon.pause());};
+muz.addEventListener('click',e=>{e.stopPropagation();muzikBasladi=true;if(fon.paused||muz.getAttribute('aria-pressed')==='false'){muzikIstendi=true;muzikAc();}else{muzikIstendi=false;muzikKapat();}});
+const ilkDokunus=e=>{if(muzikBasladi)return;if(e.target.closest&&e.target.closest('#muz'))return;muzikBasladi=true;if(muzikIstendi)muzikAc();};
+document.addEventListener('pointerdown',ilkDokunus,{capture:true});document.addEventListener('keydown',ilkDokunus,{capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!fon.paused){fon.pause();fon.dataset.r='1';}}else if(fon.dataset.r==='1'&&muzikIstendi){fon.dataset.r='';fon.play().catch(()=>{});}});
 const SITE='https://merve-ile-fatihin-dugunu.github.io/?v=2';
 const shareTxt="Merve & Fatih'in düğününe davetlisiniz 🤍\n23 Ocak 2027 Cumartesi, 19.00 · İkonia Garden, Konya\n\n"+SITE;
 const shareA=document.getElementById('share');shareA.href='https://wa.me/?text='+encodeURIComponent(shareTxt);shareA.target='_blank';shareA.rel='noopener';
 const WA='905389368542';
 const rf=document.getElementById('rf'),ks=document.getElementById('ks'),stp=document.getElementById('stp'),ad=document.getElementById('ad'),st=document.getElementById('st');
-let kisi=1;const setK=v=>{kisi=Math.min(20,Math.max(1,v));ks.textContent=kisi;};
+let kisi=1;const ksn=document.getElementById('ksn');const setK=v=>{kisi=Math.min(20,Math.max(1,v));ksn.textContent=kisi;};
 document.getElementById('ksm').addEventListener('click',()=>setK(kisi-1));
 document.getElementById('ksp').addEventListener('click',()=>setK(kisi+1));
 rf.addEventListener('change',()=>{stp.classList.toggle('off',rf.kat.value==='0');});
@@ -220,7 +258,7 @@ rf.addEventListener('submit',e=>{e.preventDefault();const n=ad.value.trim();
   if(nt)m+='\nNot: '+nt;
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
   const w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(_){}}else location.href=url;
-  st.classList.remove('bad');st.textContent=(gel?'Sizi aramızda görmeyi dört gözle bekliyoruz 🤍':'Teşekkürler, sizi çok özleyeceğiz 🤍')+'\nMesajı WhatsApp\'tan göndermeyi unutmayın.';});
+  st.classList.remove('bad');st.textContent=(gel?'Teşekkürler, görüşmek üzere 🤍':'Teşekkürler, sizi özleyeceğiz 🤍')+'\nWhatsApp\'ta göndermeyi unutmayın.';});
 for(const a of document.querySelectorAll('.acts a'))a.addEventListener('click',e=>e.stopPropagation());
 const dd=document.getElementById('dd'),hh=document.getElementById('hh'),mm=document.getElementById('mm'),cdl=document.getElementById('cdl'),arcT=document.getElementById('arcT');
 const tick=()=>{let s=Math.max(0,Math.floor((TARGET-new Date())/1000));
@@ -237,7 +275,7 @@ const mod=(n,m)=>((n%m)+m)%m;
 const place=(first)=>{pages.forEach((p,i)=>{const off=mod(i-step,N);const target=off===0?0:off===1?A:off===N-1?-A:180;
   const jump=Math.abs(target-ang[i])>180;p.classList.toggle('instant',!!first||jump);ang[i]=target;
   p.style.transform='rotate('+target+'deg)';p.classList.toggle('on',off===0);});
-  const c=mod(step,N);dots.forEach((d,i)=>d.classList.toggle('on',i===c));hint.textContent=HINTS[c];live.textContent=NAMES[c];};
+  const c=mod(step,N);dots.forEach((d,i)=>d.classList.toggle('on',i===c));hint.textContent=HINTS[c];live.textContent=NAMES[c];setAyet(c);};
 pages[0].classList.add('instant');pages[0].style.transform='rotate('+(-A)+'deg)';ang[0]=-A;
 pages.forEach((p,i)=>{if(i){const t=i===1?A:i===N-1?-A:180;p.classList.add('instant');p.style.transform='rotate('+t+'deg)';ang[i]=t;}});
 requestAnimationFrame(()=>requestAnimationFrame(()=>{pages[0].classList.remove('instant');pages[0].style.transform='rotate(0deg)';ang[0]=0;pages[0].classList.add('on');}));
