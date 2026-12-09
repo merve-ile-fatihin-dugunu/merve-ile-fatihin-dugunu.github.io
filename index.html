@@ -199,16 +199,8 @@ ad.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();documen
 rf.addEventListener('submit',e=>{e.preventDefault();const n=ad.value.trim();
   if(!n){ad.classList.add('bad');st.classList.add('bad');st.textContent='Lütfen adınızı ve soyadınızı yazın.';ad.focus();return;}
   const gel=rf.kat.value==='1',nt=document.getElementById('not').value.trim();
-  let m;
-  if(gel){
-    m='Sevgili Merve & Fatih 🤍\n\nDüğün davetiyeniz elime ulaştı, çok mutlu oldum. 23 Ocak\'ta bu güzel günde sizin yanınızda olmak benim için büyük bir sevinç olacak.\n\n👤 Ad Soyad: '+n+'\n👥 Kişi sayısı: '+kisi;
-    if(nt)m+='\n💌 Notum: '+nt;
-    m+='\n\nŞimdiden bir ömür boyu mutluluklar dilerim, düğünde görüşmek üzere! 💐';
-  }else{
-    m='Sevgili Merve & Fatih 🤍\n\nDüğün davetiniz için çok teşekkür ederim, beni düşünmeniz çok kıymetli. Ne yazık ki 23 Ocak\'ta aranızda olamayacağım, bunun için gerçekten üzgünüm.\n\n👤 Ad Soyad: '+n;
-    if(nt)m+='\n💌 Notum: '+nt;
-    m+='\n\nGönlüm o gün sizinle olacak. Bir yastıkta kocayın, ömür boyu mutluluklar dilerim 💐';
-  }
+  let m='Merhaba Merve & Fatih 🤍\n23 Ocak 2027 düğününüz için katılım bildirimim:\n\nAd Soyad: '+n+'\nKatılım: '+(gel?'Katılıyorum ('+kisi+' kişi)':'Maalesef katılamıyorum');
+  if(nt)m+='\nNot: '+nt;
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
   const w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(_){}}else location.href=url;
   st.classList.remove('bad');st.textContent=(gel?'Sizi aramızda görmeyi dört gözle bekliyoruz 🤍':'Teşekkürler, sizi çok özleyeceğiz 🤍')+'\nMesajı WhatsApp\'tan göndermeyi unutmayın.';});
