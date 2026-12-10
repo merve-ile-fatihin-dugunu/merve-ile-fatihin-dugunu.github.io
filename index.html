@@ -109,7 +109,7 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 <hr><p class="bas">Ne zaman</p><p class="deg">23 Ocak 2027, Cumartesi</p><p class="alt">Düğün saati: 19.00</p><p class="alt">Gelin alma: 16.00</p>
 <hr><p class="bas">Nerede</p><p class="deg">İkonia Garden<br>Düğün ve Kongre Merkezi</p><p class="alt">Lalebahçe Mah. Harmancık Sk. No:22<br>Meram / Konya</p>
 <hr><p class="bas">Düğünümüze kalan</p><p class="deg" id="okuCd">–</p>
-<div class="ak"><a id="okuYol" target="_blank" rel="noopener">Yol Tarifi</a><a id="okuTkv" target="_blank" rel="noopener">Takvime Ekle</a><button type="button" id="okuKop">Adresi Kopyala</button></div>
+<div class="ak"><a id="okuYol" target="_blank" rel="noopener">Yol Tarifi</a><a id="okuTkv" target="_blank" rel="noopener">Takvime Ekle</a><button type="button" id="okuKop">Adresi Kopyala</button><a href="https://merve-ile-fatihin-dugunu.github.io/fotograf/" target="_blank" rel="noopener">Düğün Fotoğraflarını Paylaş</a></div>
 <hr><p class="bas">Katılım bildirimi</p>
 <form class="bf" id="bf" novalidate>
 <div><label class="t" for="bad">Adınız Soyadınız</label><input type="text" id="bad" autocomplete="name"></div>
@@ -131,6 +131,10 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 .ayet cite{display:block;margin-top:6px;font-style:normal;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);opacity:.75}
 .share{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;margin:8px 0 4px;padding:10px 20px;border:1px solid rgba(201,212,195,.45);border-radius:999px;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);opacity:0;animation:fade 1.2s ease 2.8s forwards;transition:background .3s}
 .share svg{width:17px;height:17px}
+.paylas2{display:flex;justify-content:center}
+.paylas2 .share{min-width:250px;justify-content:center}
+.paylas2+.paylas2 .share{margin-top:0}
+.share.foto{background:rgba(201,212,195,.12);border-color:rgba(201,212,195,.6)}
 .share:hover{background:rgba(201,212,195,.1)}
 .share:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
 </style>
@@ -269,7 +273,8 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 <p class="hint" id="hint">Sağ tarafa dokunarak davetiyeyi açın</p>
 <p class="soz">Bir ömür sürecek mutluluğumuzun ilk gününde sizleri de yanımızda görmek isteriz.</p>
 <blockquote class="ayet" aria-live="polite"><div id="ayetIn"><q id="ayetT">Kendileriyle huzura kavuşasınız diye size kendi türünüzden eşler yaratması ve aranıza sevgi ve merhamet koyması da O’nun ayetlerindendir.</q><cite id="ayetS">Rûm Sûresi · 21</cite></div></blockquote>
-<a class="share" id="share" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.6z"></path><path d="M9.2 8.6c-.3.9 0 2.3 1.4 3.8s2.9 2 3.8 1.6l.7-1.1-1.6-.9-.7.6c-.7-.3-1.5-1.1-1.8-1.8l.6-.7-.9-1.6z"></path></svg>Davetiyeyi Paylaş</a>
+<div class="paylas2"><a class="share foto" href="https://merve-ile-fatihin-dugunu.github.io/fotograf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>Fotoğraf Paylaş</a></div>
+<div class="paylas2"><a class="share" id="share" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.6z"></path><path d="M9.2 8.6c-.3.9 0 2.3 1.4 3.8s2.9 2 3.8 1.6l.7-1.1-1.6-.9-.7.6c-.7-.3-1.5-1.1-1.8-1.8l.6-.7-.9-1.6z"></path></svg>Davetiyeyi Paylaş</a></div>
 <p class="sr" aria-live="polite" id="live"></p>
 </main>
 <!-- Yazı tipi: Coco Gothic, Zetafonts (zetafonts.com) — kişisel kullanım lisansı -->
