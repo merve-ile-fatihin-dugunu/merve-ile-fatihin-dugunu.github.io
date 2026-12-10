@@ -207,50 +207,6 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 </div>
 </div>
 </div>
-<div class="page" id="p4"><img src="p3b.webp" alt="" draggable="false">
-<style>
-.rf{position:absolute;left:21%;right:21%;top:8.2%;display:flex;flex-direction:column;align-items:center;gap:1.3cqw;color:var(--bordo);font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;cursor:default}
-.rf h2{margin:0 0 .2cqw;font:400 6.4cqw/1.05 "Pinyon Script","Great Vibes",cursive}
-.rf .sr2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.rf input[type=text]{display:block;width:100%;box-sizing:border-box;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;font-weight:400;font-size:3.3cqw;line-height:1.2;color:#2f3826;background:rgba(250,251,247,.62);border:.15cqw solid rgba(62,72,48,.5);border-radius:99cqw;padding:1.15cqw 2.4cqw;outline:none;text-align:center;-webkit-appearance:none}
-.rf input[type=text]::placeholder{color:rgba(47,56,38,.62)}
-.rf input[type=text]:focus{border-color:var(--bordo);background:rgba(250,251,247,.85)}
-.rf input.bad{border-color:#8a3a2a}
-.rf .two{display:flex;gap:1.4cqw;align-items:center;width:100%}
-.rf .seg{display:flex;flex:1;border:.15cqw solid rgba(62,72,48,.5);border-radius:99cqw;overflow:hidden;background:rgba(250,251,247,.62)}
-.rf .seg label{flex:1;position:relative;cursor:pointer}
-.rf .seg input{position:absolute;opacity:0;pointer-events:none}
-.rf .seg span{display:block;text-align:center;padding:1.15cqw .3cqw;font-size:2.65cqw;font-weight:400;white-space:nowrap;transition:background .3s,color .3s}
-.rf .seg input:checked+span{background:var(--bordo);color:#f5f7f1}
-.rf .seg input:focus-visible+span{outline:.3cqw solid var(--bordo);outline-offset:-.5cqw}
-.rf .stp{display:flex;align-items:center;gap:.7cqw;transition:opacity .3s}
-.rf .stp.off{opacity:.3;pointer-events:none}
-.rf .stp button{all:unset;cursor:pointer;width:4.6cqw;height:4.6cqw;border-radius:50%;border:.15cqw solid rgba(62,72,48,.5);display:grid;place-items:center;font-size:3cqw;line-height:1;background:rgba(250,251,247,.62)}
-.rf .stp button:focus-visible{outline:.3cqw solid var(--bordo)}
-.rf .stp output{font-size:3cqw;font-weight:400;min-width:7.4cqw;text-align:center;white-space:nowrap}
-.rf .stp output small{font-size:2.3cqw;margin-left:.4cqw}
-.rf .nt{width:88%}
-.rf .send{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:1.1cqw;padding:1.3cqw 3.2cqw;border-radius:99cqw;background:var(--bordo);color:#f5f7f1;font-size:2.25cqw;font-weight:400;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-.rf .send svg{width:3cqw;height:3cqw}
-.rf .send:focus-visible{outline:.3cqw solid var(--bordo);outline-offset:.4cqw}
-.rf .st{margin:-.5cqw 0 0;min-height:1.6cqw;max-width:38cqw;font-size:1.75cqw;font-weight:400;line-height:1.4;text-align:center;white-space:pre-line}
-.rf .st.bad{color:#8a3a2a}
-</style>
-<form class="rf" id="rf" novalidate>
-<h2 id="rfT">Katılım Bildirimi</h2>
-<label class="sr2" for="ad">Ad Soyad</label><input type="text" id="ad" placeholder="Adınız Soyadınız" autocomplete="name" enterkeyhint="next">
-<div class="two">
-<div class="seg" role="radiogroup" aria-label="Katılım durumu">
-<label><input type="radio" name="kat" value="1" checked><span>Katılıyorum</span></label>
-<label><input type="radio" name="kat" value="0"><span>Katılamıyorum</span></label></div>
-<div class="stp" id="stp" role="group" aria-label="Kişi sayısı">
-<button type="button" id="ksm" aria-label="Kişi sayısını azalt">−</button><output id="ks" aria-live="polite"><span id="ksn">1</span><small>kişi</small></output><button type="button" id="ksp" aria-label="Kişi sayısını artır">+</button></div>
-</div>
-<label class="sr2" for="not">Not veya tebrik mesajınız</label><input type="text" id="not" class="nt" placeholder="Notunuz / tebrik mesajınız" enterkeyhint="send">
-<button type="submit" class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.6z"></path><path d="M9.2 8.6c-.3.9 0 2.3 1.4 3.8s2.9 2 3.8 1.6l.7-1.1-1.6-.9-.7.6c-.7-.3-1.5-1.1-1.8-1.8l.6-.7-.9-1.6z"></path></svg>WhatsApp ile Gönder</button>
-<p class="st" id="st" role="status"></p>
-</form>
-</div>
 </div>
 <style>
 .nav{display:flex;align-items:center;gap:14px;opacity:0;animation:fade 1s ease 1.4s forwards}
@@ -267,12 +223,13 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 </style>
 <div class="nav">
 <button type="button" id="prev" aria-label="Önceki sayfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
-<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 <button type="button" id="next" aria-label="Sonraki sayfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 </div>
 <p class="hint" id="hint">Sağ tarafa dokunarak davetiyeyi açın</p>
 <p class="soz">Bir ömür sürecek mutluluğumuzun ilk gününde sizleri de yanımızda görmek isteriz.</p>
 <blockquote class="ayet" aria-live="polite"><div id="ayetIn"><q id="ayetT">Kendileriyle huzura kavuşasınız diye size kendi türünüzden eşler yaratması ve aranıza sevgi ve merhamet koyması da O’nun ayetlerindendir.</q><cite id="ayetS">Rûm Sûresi · 21</cite></div></blockquote>
+<div class="paylas2"><a class="share foto" href="https://merve-ile-fatihin-dugunu.github.io/katilim/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 6.6a4.6 4.6 0 0 0-7.6-1.6L12 6.2l-1.2-1.2a4.6 4.6 0 0 0-6.5 6.5L12 19.2l7.7-7.7a4.6 4.6 0 0 0 1.1-4.9z"/></svg>Katılım Bildir</a></div>
 <div class="paylas2"><a class="share foto" href="https://merve-ile-fatihin-dugunu.github.io/fotograf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>Fotoğraf Paylaş</a></div>
 <div class="paylas2"><a class="share" id="share" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.6z"></path><path d="M9.2 8.6c-.3.9 0 2.3 1.4 3.8s2.9 2 3.8 1.6l.7-1.1-1.6-.9-.7.6c-.7-.3-1.5-1.1-1.8-1.8l.6-.7-.9-1.6z"></path></svg>Davetiyeyi Paylaş</a></div>
 <p class="sr" aria-live="polite" id="live"></p>
@@ -313,22 +270,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!fon.pa
 const SITE='https://merve-ile-fatihin-dugunu.github.io/?v=2';
 const shareTxt="Merve & Fatih'in düğününe davetlisiniz 🤍\n23 Ocak 2027 Cumartesi, 19.00 · İkonia Garden, Konya\n\n"+SITE;
 const shareA=document.getElementById('share');shareA.href='https://wa.me/?text='+encodeURIComponent(shareTxt);shareA.target='_blank';shareA.rel='noopener';
-const WA='905389368542';
-const rf=document.getElementById('rf'),ks=document.getElementById('ks'),stp=document.getElementById('stp'),ad=document.getElementById('ad'),st=document.getElementById('st');
-let kisi=1;const ksn=document.getElementById('ksn');const setK=v=>{kisi=Math.min(20,Math.max(1,v));ksn.textContent=kisi;};
-document.getElementById('ksm').addEventListener('click',()=>setK(kisi-1));
-document.getElementById('ksp').addEventListener('click',()=>setK(kisi+1));
-rf.addEventListener('change',()=>{stp.classList.toggle('off',rf.kat.value==='0');});
-ad.addEventListener('input',()=>{ad.classList.remove('bad');st.textContent='';st.classList.remove('bad');});
-ad.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('not').focus();}});
-rf.addEventListener('submit',e=>{e.preventDefault();const n=ad.value.trim();
-  if(!n){ad.classList.add('bad');st.classList.add('bad');st.textContent='Lütfen adınızı ve soyadınızı yazın.';ad.focus();return;}
-  const gel=rf.kat.value==='1',nt=document.getElementById('not').value.trim();
-  let m='Merhaba Merve & Fatih 🤍\n23 Ocak 2027 düğününüz için katılım bildirimim:\n\nAd Soyad: '+n+'\nKatılım: '+(gel?'Katılıyorum ('+kisi+' kişi)':'Maalesef katılamıyorum');
-  if(nt)m+='\nNot: '+nt;
-  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
-  const w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(_){}}else location.href=url;
-  st.classList.remove('bad');st.textContent=(gel?'Teşekkürler, görüşmek üzere 🤍':'Teşekkürler, sizi özleyeceğiz 🤍')+'\nWhatsApp\'ta göndermeyi unutmayın.';});
 for(const a of document.querySelectorAll('.acts a'))a.addEventListener('click',e=>e.stopPropagation());
 const dd=document.getElementById('dd'),hh=document.getElementById('hh'),mm=document.getElementById('mm'),cdl=document.getElementById('cdl'),arcT=document.getElementById('arcT');
 const tick=()=>{let s=Math.max(0,Math.floor((TARGET-new Date())/1000));
@@ -336,10 +277,10 @@ const tick=()=>{let s=Math.max(0,Math.floor((TARGET-new Date())/1000));
   const put=(el,v)=>{if(el.textContent!==v){el.textContent=v;el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');}};
   put(dd,String(Math.floor(s/86400)));put(hh,String(Math.floor(s%86400/3600)).padStart(2,'0'));put(mm,String(Math.floor(s%3600/60)).padStart(2,'0'));};
 tick();const timer=setInterval(tick,15000);
-const pages=['p1','p2','p3','p4'].map(i=>document.getElementById(i));const N=pages.length,A=90;
+const pages=['p1','p2','p3'].map(i=>document.getElementById(i));const N=pages.length,A=90;
 const dots=document.querySelectorAll('.dots i'),hint=document.getElementById('hint'),live=document.getElementById('live');
-const HINTS=['Sağ tarafa dokunarak davetiyeyi açın','Sağa dokunun ileri, sola dokunun geri','Sağa dokunun ileri, sola dokunun geri','Formu doldurup WhatsApp ile gönderin'];
-const NAMES=['Ön yüz','Davet bilgileri','Geri sayım ve konum','Katılım formu'];
+const HINTS=['Sağ tarafa dokunarak davetiyeyi açın','Sağa dokunun ileri, sola dokunun geri','Sağa dokunun ileri, sola dokunun geri'];
+const NAMES=['Ön yüz','Davet bilgileri','Geri sayım ve konum'];
 let step=0,busy=false;const ang=[0,0,0,0];
 const mod=(n,m)=>((n%m)+m)%m;
 const place=(first)=>{pages.forEach((p,i)=>{const off=mod(i-step,N);const target=off===0?0:off===1?A:off===N-1?-A:180;
