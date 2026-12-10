@@ -49,6 +49,8 @@ h2{margin:26px 0 4px;font-size:13px;font-weight:500;letter-spacing:.24em;text-tr
 .sil.iste{background:rgba(255,255,255,.85);color:#3E4830}
 .sil:focus-visible{outline:2px solid #fff}
 .bos{grid-column:1/-1;text-align:center;font-size:14px;color:var(--soft);opacity:.7;padding:10px 0}
+.gizli{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;border-radius:12px;background:rgba(62,72,48,.08);border:1px solid rgba(62,72,48,.18);font-size:15px;line-height:1.5;text-align:left}
+.gizli svg{flex:0 0 20px;width:20px;height:20px;margin-top:2px}
 .uyari{background:#fff4e0;color:#6b4a12;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px;text-align:center}
 .alt2{margin-top:28px;font-size:12px;color:var(--soft);opacity:.6;text-align:center}
 </style>
@@ -60,10 +62,11 @@ h2{margin:26px 0 4px;font-size:13px;font-weight:500;letter-spacing:.24em;text-tr
 <main class="kart">
 <div class="uyari" id="hazirDegil" hidden>Yükleme alanı henüz hazırlanıyor. Lütfen biraz sonra tekrar deneyin.</div>
 <p>Düğünümüzde çektiğiniz fotoğraf ve videoları buradan bizimle paylaşabilirsiniz. 🤍</p>
+<div class="gizli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Gönül rahatlığıyla paylaşabilirsiniz: Gönderdiğiniz her kare yalnızca gelin ve damadın, yani bizim gözümüze emanettir. Başka hiçbir misafir sizin fotoğraf ve videolarınızı göremez.</span></div>
 <label class="lb" for="ad">Adınız Soyadınız <span style="text-transform:none;letter-spacing:0;opacity:.7">(isteğe bağlı)</span></label>
 <input type="text" id="ad" autocomplete="name" placeholder="Kimden geldiğini bilelim">
 <label class="sec" id="secBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>Fotoğraf / Video Seç<input type="file" id="dosya" accept="image/*,video/*" multiple aria-label="Fotoğraf veya video seç"></label>
-<p class="not">Aynı anda birden fazla seçebilirsiniz. Yüklediklerinizi sadece siz ve biz görebiliriz.</p>
+<p class="not">Aynı anda birden fazla fotoğraf ve video seçebilirsiniz.</p>
 <div class="durum" id="durum" role="status" aria-live="polite"></div>
 <div class="liste" id="liste"></div>
 </main>
