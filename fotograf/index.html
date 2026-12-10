@@ -41,9 +41,13 @@ input[type=text]:focus{border-color:var(--yesil)}
 h2{margin:26px 0 4px;font-size:13px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);text-align:center}
 .say{margin:0 0 10px;font-size:14px;color:var(--soft);text-align:center;opacity:.8}
 .galeri{width:min(100%,520px);display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.galeri a{position:relative;display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#26332b}
+.galeri a{position:relative}
 .galeri img{width:100%;height:100%;object-fit:cover;display:block}
 .galeri .v{position:absolute;right:5px;bottom:4px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:1px 6px}
+.kutu{position:relative}
+.sil{position:absolute;top:5px;right:5px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:500 11px Jost,sans-serif;padding:3px 8px;cursor:pointer}
+.sil.iste{background:rgba(255,255,255,.85);color:#3E4830}
+.sil:focus-visible{outline:2px solid #fff}
 .bos{grid-column:1/-1;text-align:center;font-size:14px;color:var(--soft);opacity:.7;padding:10px 0}
 .uyari{background:#fff4e0;color:#6b4a12;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px;text-align:center}
 .alt2{margin-top:28px;font-size:12px;color:var(--soft);opacity:.6;text-align:center}
@@ -66,7 +70,7 @@ h2{margin:26px 0 4px;font-size:13px;font-weight:500;letter-spacing:.24em;text-tr
 <h2>Yüklediklerim</h2>
 <p class="say" id="say"></p>
 <div class="galeri" id="galeri"></div>
-<p class="alt2">Bu sayfada yalnızca bu telefondan yüklediğiniz dosyalar görünür.</p>
+<p class="alt2">Bu sayfada yalnızca bu telefondan yüklediğiniz dosyalar görünür. Yanlış yüklediğiniz bir dosyayı ilk 10 dakika içinde “Sil” ile kaldırabilirsiniz; sonrasında “Kaldırılsın” ile bize bildirin.</p>
 <script>
 const CLOUD='xplskbmd', PRESET='dugun_foto';   // Cloudinary hesabı açılınca doldurulacak
 const KLASOR='dugun-merve-fatih';
@@ -85,9 +89,21 @@ const thumb=(r)=>r.resource_type==='video'
 function galeri(){const g=$('galeri'),a=oku();g.innerHTML='';
   $('say').textContent=a.length?(a.length+' dosya yüklediniz, teşekkürler!'):'';
   if(!a.length){g.innerHTML='<div class="bos">Henüz bir şey yüklemediniz.</div>';return;}
-  a.slice().reverse().forEach(x=>{const l=document.createElement('a');l.href=x.url;l.target='_blank';l.rel='noopener';
+  a.slice().reverse().forEach(x=>{const k=document.createElement('div');k.className='kutu';
+    const l=document.createElement('a');l.href=x.url;l.target='_blank';l.rel='noopener';l.style.display='block';l.style.aspectRatio='1';l.style.borderRadius='8px';l.style.overflow='hidden';l.style.background='#26332b';
     const i=document.createElement('img');i.src=x.th;i.alt='';i.loading='lazy';l.appendChild(i);
-    if(x.v){const s=document.createElement('span');s.className='v';s.textContent='Video';l.appendChild(s);}g.appendChild(l);});}
+    if(x.v){const s2=document.createElement('span');s2.className='v';s2.textContent='Video';l.appendChild(s2);}k.appendChild(l);
+    const btn=document.createElement('button');btn.type='button';
+    if(x.dt&&Date.now()-x.t<9.5*60*1000){btn.className='sil';btn.textContent='Sil';btn.setAttribute('aria-label','Bu dosyayı sil');btn.onclick=()=>sil(x,btn);}
+    else{btn.className='sil iste';btn.textContent='Kaldırılsın';btn.setAttribute('aria-label','Bu dosyanın kaldırılmasını iste');btn.onclick=()=>iste(x);}
+    k.appendChild(btn);g.appendChild(k);});}
+async function sil(x,btn){if(!confirm('Bu dosya silinsin mi?'))return;btn.disabled=true;btn.textContent='…';
+  try{const f=new FormData();f.append('token',x.dt);const r=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD+'/delete_by_token',{method:'POST',body:f});
+    if(r.ok){yaz(oku().filter(y=>y.url!==x.url));galeri();$('durum').textContent='Dosya silindi.';return;}}catch(_){}
+  x.dt=null;yaz(oku().map(y=>y.url===x.url?x:y));galeri();$('durum').textContent='Silme süresi dolmuş; “Kaldırılsın” ile bize bildirebilirsiniz.';}
+function iste(x){const m='Merhaba, düğün fotoğrafları sayfasına yanlışlıkla yüklediğim şu dosyanın kaldırılmasını rica ediyorum:\n'+x.url;
+  const u='https://wa.me/905389368542?text='+encodeURIComponent(m);const w=window.open(u,'_blank');if(!w)location.href=u;
+  yaz(oku().filter(y=>y.url!==x.url));galeri();$('durum').textContent='Talebiniz için WhatsApp açıldı; mesajı göndermeyi unutmayın.';}
 galeri();
 async function kucult(f){ // 10MB üstü fotoğrafları küçült
   if(f.size<=MAX_IMG||!f.type.startsWith('image/'))return f;
@@ -101,7 +117,7 @@ function yukle(f,satir){return new Promise(res=>{
   const x=new XMLHttpRequest();x.open('POST','https://api.cloudinary.com/v1_1/'+CLOUD+'/auto/upload');
   x.upload.onprogress=e=>{if(e.lengthComputable)satir.querySelector('i').style.width=(e.loaded/e.total*100)+'%';};
   x.onload=()=>{try{const r=JSON.parse(x.responseText);if(x.status===200&&r.secure_url){satir.classList.add('ok');satir.querySelector('i').style.width='100%';
-      const a=oku();a.push({url:r.secure_url,th:thumb(r),v:r.resource_type==='video'});yaz(a);galeri();res(true);return;}}catch(_){}
+      const a=oku();a.push({url:r.secure_url,th:thumb(r),v:r.resource_type==='video',dt:r.delete_token||null,t:Date.now()});yaz(a);galeri();res(true);return;}}catch(_){}
     satir.classList.add('hata');satir.querySelector('.ad').textContent+=' — yüklenemedi';res(false);};
   x.onerror=()=>{satir.classList.add('hata');satir.querySelector('.ad').textContent+=' — bağlantı hatası';res(false);};
   x.send(fd);});}
