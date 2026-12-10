@@ -59,6 +59,7 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 </style>
 <button class="muz" id="muz" type="button" aria-pressed="false" aria-label="Fon müziğini aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="sl" d="M3 3l18 18"/></svg></button>
 <audio id="fon" src="fon_arkadas.mp3" loop preload="auto" playsinline></audio>
+<div class="uyariK" id="uyariK" role="status" aria-live="polite" hidden><p><b>Sizi de aramızda görmek isteriz 🤍</b><br>Lütfen katılım durumunuzu bize bildirmeyi unutmayın.</p><a href="https://merve-ile-fatihin-dugunu.github.io/katilim/" target="_blank" rel="noopener">Katılım Bildir</a><button type="button" id="uyariX" aria-label="Kapat">×</button></div>
 <style>
 .aa{all:unset;z-index:20;position:fixed;top:max(12px,env(safe-area-inset-top));right:62px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--soft);border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:500;font-size:16px;letter-spacing:.02em;opacity:0;animation:fade 1s ease 1s forwards}
 .aa:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
@@ -135,6 +136,17 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 .paylas2 .share{min-width:250px;justify-content:center}
 .paylas2+.paylas2 .share{margin-top:0}
 .share.foto{background:rgba(201,212,195,.12);border-color:rgba(201,212,195,.6)}
+.share.kat{background:#4d6138;border-color:#8fa678;color:#fff;font-weight:500;box-shadow:0 0 0 0 rgba(143,166,120,.55);animation:fade 1.2s ease 2.8s forwards,nabizK 2.6s ease-in-out 4s infinite}
+.share.kat:hover{background:#56703e}
+@keyframes nabizK{0%{box-shadow:0 0 0 0 rgba(143,166,120,.5)}70%{box-shadow:0 0 0 12px rgba(143,166,120,0)}100%{box-shadow:0 0 0 0 rgba(143,166,120,0)}}
+@media (prefers-reduced-motion:reduce){.share.kat{animation:fade 1.2s ease 2.8s forwards}}
+.uyariK{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,140%);width:min(92vw,420px);box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;border-radius:16px;background:#f4f7f1;color:#2f3826;box-shadow:0 14px 40px rgba(0,0,0,.45);font-family:Jost,"Century Gothic",Futura,sans-serif;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s;opacity:0}
+.uyariK.on{transform:translate(-50%,0);opacity:1}
+.uyariK p{margin:0;flex:1;font-size:15px;line-height:1.45}
+.uyariK p b{font-weight:500}
+.uyariK a{flex:0 0 auto;padding:10px 14px;border-radius:999px;background:#4d6138;color:#fff;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+.uyariK button{all:unset;cursor:pointer;flex:0 0 auto;width:32px;height:32px;display:grid;place-items:center;font-size:22px;color:#5c6650}
+.uyariK a:focus-visible,.uyariK button:focus-visible{outline:2px solid #4d6138;outline-offset:2px}
 .share:hover{background:rgba(201,212,195,.1)}
 .share:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
 </style>
@@ -229,7 +241,7 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 <p class="hint" id="hint">Sağ tarafa dokunarak davetiyeyi açın</p>
 <p class="soz">Bir ömür sürecek mutluluğumuzun ilk gününde sizleri de yanımızda görmek isteriz.</p>
 <blockquote class="ayet" aria-live="polite"><div id="ayetIn"><q id="ayetT">Kendileriyle huzura kavuşasınız diye size kendi türünüzden eşler yaratması ve aranıza sevgi ve merhamet koyması da O’nun ayetlerindendir.</q><cite id="ayetS">Rûm Sûresi · 21</cite></div></blockquote>
-<div class="paylas2"><a class="share foto" href="https://merve-ile-fatihin-dugunu.github.io/katilim/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 6.6a4.6 4.6 0 0 0-7.6-1.6L12 6.2l-1.2-1.2a4.6 4.6 0 0 0-6.5 6.5L12 19.2l7.7-7.7a4.6 4.6 0 0 0 1.1-4.9z"/></svg>Katılım Bildir</a></div>
+<div class="paylas2"><a class="share foto kat" href="https://merve-ile-fatihin-dugunu.github.io/katilim/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 6.6a4.6 4.6 0 0 0-7.6-1.6L12 6.2l-1.2-1.2a4.6 4.6 0 0 0-6.5 6.5L12 19.2l7.7-7.7a4.6 4.6 0 0 0 1.1-4.9z"/></svg>Katılım Bildir</a></div>
 <div class="paylas2"><a class="share foto" href="https://merve-ile-fatihin-dugunu.github.io/fotograf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>Fotoğraf Paylaş</a></div>
 <div class="paylas2"><a class="share" id="share" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.6z"></path><path d="M9.2 8.6c-.3.9 0 2.3 1.4 3.8s2.9 2 3.8 1.6l.7-1.1-1.6-.9-.7.6c-.7-.3-1.5-1.1-1.8-1.8l.6-.7-.9-1.6z"></path></svg>Davetiyeyi Paylaş</a></div>
 <p class="sr" aria-live="polite" id="live"></p>
@@ -286,7 +298,7 @@ const mod=(n,m)=>((n%m)+m)%m;
 const place=(first)=>{pages.forEach((p,i)=>{const off=mod(i-step,N);const target=off===0?0:off===1?A:off===N-1?-A:180;
   const jump=Math.abs(target-ang[i])>180;p.classList.toggle('instant',!!first||jump);ang[i]=target;
   p.style.transform='rotate('+target+'deg)';p.classList.toggle('on',off===0);});
-  const c=mod(step,N);dots.forEach((d,i)=>d.classList.toggle('on',i===c));hint.textContent=HINTS[c];live.textContent=NAMES[c];setAyet(c);};
+  const c=mod(step,N);dots.forEach((d,i)=>d.classList.toggle('on',i===c));hint.textContent=HINTS[c];live.textContent=NAMES[c];setAyet(c);if(typeof katUyari==='function')katUyari(c);};
 pages[0].classList.add('instant');pages[0].style.transform='rotate('+(-A)+'deg)';ang[0]=-A;
 pages.forEach((p,i)=>{if(i){const t=i===1?A:i===N-1?-A:180;p.classList.add('instant');p.style.transform='rotate('+t+'deg)';ang[i]=t;}});
 requestAnimationFrame(()=>requestAnimationFrame(()=>{pages[0].classList.remove('instant');pages[0].style.transform='rotate(0deg)';ang[0]=0;pages[0].classList.add('on');}));
@@ -324,6 +336,12 @@ bf.addEventListener('submit',e=>{e.preventDefault();const n=bad.value.trim();if(
 (()=>{const inf=document.querySelector('#p2 .inf'),bar=document.querySelector('#p2 .bar'),in2=document.querySelector('#p2 .in2');if(!inf||!bar||!in2)return;
 const hizala=()=>{inf.style.transform='';const pg=in2.offsetParent;if(!pg)return;const c=in2.offsetLeft+bar.offsetLeft+bar.offsetWidth/2;const d=pg.offsetWidth/2-c;inf.style.transform=Math.abs(d)>.3?'translateX('+d.toFixed(2)+'px)':'';};
 hizala();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hizala);addEventListener('load',hizala);addEventListener('resize',hizala);})();
+
+let katOnceki=0,katGosterildi=false,katT;const uy=document.getElementById('uyariK');
+const katKapat=()=>{uy.classList.remove('on');setTimeout(()=>{uy.hidden=true;},500);};
+function katUyari(c){if(katOnceki===1&&c===2&&!katGosterildi){katGosterildi=true;uy.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>uy.classList.add('on')));clearTimeout(katT);katT=setTimeout(katKapat,9000);}katOnceki=c;}
+document.getElementById('uyariX').addEventListener('click',e=>{e.stopPropagation();katKapat();});
+uy.addEventListener('click',e=>e.stopPropagation());
 </script>
 </body>
 </html>
