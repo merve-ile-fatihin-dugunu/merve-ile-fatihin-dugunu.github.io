@@ -169,15 +169,15 @@ body.uyariVar{padding-bottom:120px}
 .fam .fa b{font-weight:500}
 .fam .tel{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:500;font-size:1.55cqw;letter-spacing:.02em;text-transform:none;color:var(--bordo);text-decoration:none;line-height:1.3}
 .dv{margin:.8cqw 0 0;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:500;font-size:2.05cqw;letter-spacing:.2em;line-height:1.2}
-.msg{margin:.5cqw 0 0;max-width:50cqw;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:400;font-size:1.95cqw;line-height:1.45;text-wrap:balance}
-.inf{display:flex;align-items:stretch;gap:2.8cqw;margin-top:.8cqw}
+.msg{margin:.3cqw 0 0;max-width:50cqw;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:400;font-size:1.95cqw;line-height:1.45;text-wrap:balance}
+.inf{display:flex;align-items:stretch;gap:2.8cqw;margin-top:.6cqw}
 .inf>div{display:flex;flex-direction:column;justify-content:center;gap:.35cqw}
 .inf .l{align-items:center;text-align:center;width:max-content}.inf .r{align-items:center;text-align:center;width:max-content}
 .inf .bar{width:.1cqw;background:var(--bordo);opacity:.55;padding:0}
 .big{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:500;font-size:2.6cqw;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
 .sm{font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:400;font-size:1.72cqw;letter-spacing:0;line-height:1.35}
 .big .n,.sm .n{font-family:inherit}
-.salon{margin:.25cqw 0 0;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:500;font-size:1.65cqw;letter-spacing:.02em;line-height:1.2}
+.salon{margin:.2cqw 0 0;font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:500;font-size:1.5cqw;letter-spacing:0;line-height:1.15}
 .inf .l .big{font-size:2.2cqw;letter-spacing:.02em}
 </style>
 <div class="in2">
@@ -341,7 +341,7 @@ bf.addEventListener('submit',e=>{e.preventDefault();const n=bad.value.trim();if(
 })();
 
 (()=>{const inf=document.querySelector('#p2 .inf'),bar=document.querySelector('#p2 .bar'),in2=document.querySelector('#p2 .in2');if(!inf||!bar||!in2)return;
-const hizala=()=>{inf.style.transform='';const pg=in2.offsetParent;if(!pg)return;const c=in2.offsetLeft+bar.offsetLeft+bar.offsetWidth/2;const d=pg.offsetWidth/2-c;inf.style.transform=Math.abs(d)>.3?'translateX('+d.toFixed(2)+'px)':'';};
+const hizala=()=>{inf.style.transform='';const pg=in2.offsetParent;if(!pg)return;const c=in2.offsetLeft+bar.offsetLeft+bar.offsetWidth/2;const d=pg.offsetWidth/2-c-pg.offsetWidth*0.012;inf.style.transform=Math.abs(d)>.3?'translateX('+d.toFixed(2)+'px)':'';};
 hizala();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hizala);addEventListener('load',hizala);addEventListener('resize',hizala);})();
 
 let katOnceki=0;const uy=document.getElementById('uyariK');
