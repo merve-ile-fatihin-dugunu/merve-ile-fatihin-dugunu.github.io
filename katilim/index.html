@@ -6,7 +6,7 @@
 <title>Merve &amp; Fatih · Katılım Bildirimi</title>
 <meta name="description" content="Merve &amp; Fatih'in düğününe katılım durumunuzu bildirin.">
 <meta property="og:title" content="Merve &amp; Fatih · Katılım Bildirimi">
-<meta property="og:description" content="23 Ocak 2027 · Katılım durumunuzu bize bildirin 🤍">
+<meta property="og:description" content="23 Ocak 2027 · Katılım durumunuzu bize bildirin 💚">
 <meta property="og:image" content="https://merve-ile-fatihin-dugunu.github.io/onizleme.jpg?v=2">
 <meta name="theme-color" content="#141c17">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +53,7 @@ h2{margin:26px 0 4px;font-size:13px;font-weight:500;letter-spacing:.24em;text-tr
 .gizli svg{flex:0 0 20px;width:20px;height:20px;margin-top:2px}
 .uyari{background:#fff4e0;color:#6b4a12;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px;text-align:center}
 .alt2{margin-top:28px;font-size:12px;color:var(--soft);opacity:.6;text-align:center}
+.k{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;margin-left:.2em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235f7a45' d='M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.6 1.1 5.4 3 1.8-1.9 3.3-3 5.4-3 3.6 0 5.7 3.6 4.2 6.9C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 <style>
 .f{margin-top:14px}
@@ -82,7 +83,7 @@ input.bad{border-color:#8a3a2a}
 <h1>Merve <span>&amp;</span> Fatih</h1>
 <p class="alt">Katılım bildirimi · 23 Ocak 2027</p>
 <main class="kart">
-<p>Bu mutlu günümüzde sizi de aramızda görmek isteriz. Katılım durumunuzu bize buradan bildirebilirsiniz. 🤍</p>
+<p>Bu mutlu günümüzde sizi de aramızda görmek isteriz. Katılım durumunuzu bize buradan bildirebilirsiniz.<span class="k" aria-hidden="true"></span></p>
 <form id="form" novalidate>
 <div class="f"><label class="lb" for="ad">Adınız Soyadınız</label><input type="text" id="ad" autocomplete="name"></div>
 <div class="f"><span class="lb" id="katL">Katılım</span><div class="seg" role="radiogroup" aria-labelledby="katL">
@@ -107,12 +108,12 @@ try{const a=localStorage.getItem('dugunAd');if(a)$('ad').value=a;}catch(_){}
 $('ad').addEventListener('input',()=>{$('ad').classList.remove('bad');$('durum').textContent='';});
 form.addEventListener('submit',e=>{e.preventDefault();const n=$('ad').value.trim();
   if(!n){$('ad').classList.add('bad');$('durum').textContent='Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return;}
-  try{localStorage.setItem('dugunAd',n);}catch(_){}
+  try{localStorage.setItem('dugunAd',n);localStorage.setItem('katilimGonderildi','1');}catch(_){}
   const gel=form.kat.value==='1',nt=$('not').value.trim();
-  let m='Merhaba Merve & Fatih 🤍\n23 Ocak 2027 düğününüz için katılım bildirimim:\n\nAd Soyad: '+n+'\nKatılım: '+(gel?'Katılıyorum ('+k+' kişi)':'Maalesef katılamıyorum');
+  let m='Merhaba Merve & Fatih 💚\n23 Ocak 2027 düğününüz için katılım bildirimim:\n\nAd Soyad: '+n+'\nKatılım: '+(gel?'Katılıyorum ('+k+' kişi)':'Maalesef katılamıyorum');
   if(nt)m+='\nNot: '+nt;
   const url='https://wa.me/905389368542?text='+encodeURIComponent(m);const w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(_){}}else location.href=url;
-  $('durum').textContent=(gel?'Teşekkürler, görüşmek üzere 🤍':'Teşekkürler, sizi özleyeceğiz 🤍')+' WhatsApp\'ta mesajı göndermeyi unutmayın.';});
+  $('durum').innerHTML=(gel?'Teşekkürler, görüşmek üzere<span class=\"k\" aria-hidden=\"true\"></span>':'Teşekkürler, sizi özleyeceğiz<span class=\"k\" aria-hidden=\"true\"></span>')+' WhatsApp\'ta mesajı göndermeyi unutmayın.';});
 </script>
 </body>
 </html>

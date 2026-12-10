@@ -6,7 +6,7 @@
 <title>Merve &amp; Fatih · Düğün Fotoğrafları</title>
 <meta name="description" content="Merve &amp; Fatih'in düğününde çektiğiniz fotoğraf ve videoları buradan bizimle paylaşabilirsiniz.">
 <meta property="og:title" content="Merve &amp; Fatih · Düğün Fotoğrafları">
-<meta property="og:description" content="Çektiğiniz fotoğraf ve videoları bizimle paylaşın 🤍">
+<meta property="og:description" content="Çektiğiniz fotoğraf ve videoları bizimle paylaşın 💚">
 <meta property="og:image" content="https://merve-ile-fatihin-dugunu.github.io/onizleme.jpg?v=2">
 <meta name="theme-color" content="#141c17">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +53,7 @@ h2{margin:26px 0 4px;font-size:13px;font-weight:500;letter-spacing:.24em;text-tr
 .gizli svg{flex:0 0 20px;width:20px;height:20px;margin-top:2px}
 .uyari{background:#fff4e0;color:#6b4a12;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px;text-align:center}
 .alt2{margin-top:28px;font-size:12px;color:var(--soft);opacity:.6;text-align:center}
+.k{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;margin-left:.2em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235f7a45' d='M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.6 1.1 5.4 3 1.8-1.9 3.3-3 5.4-3 3.6 0 5.7 3.6 4.2 6.9C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 </head>
 <body>
@@ -61,7 +62,7 @@ h2{margin:26px 0 4px;font-size:13px;font-weight:500;letter-spacing:.24em;text-tr
 <p class="alt">Düğün fotoğrafları · 23 Ocak 2027</p>
 <main class="kart">
 <div class="uyari" id="hazirDegil" hidden>Yükleme alanı henüz hazırlanıyor. Lütfen biraz sonra tekrar deneyin.</div>
-<p>Düğünümüzde çektiğiniz fotoğraf ve videoları buradan bizimle paylaşabilirsiniz. 🤍</p>
+<p>Düğünümüzde çektiğiniz fotoğraf ve videoları buradan bizimle paylaşabilirsiniz.<span class="k" aria-hidden="true"></span></p>
 <div class="gizli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Gönül rahatlığıyla paylaşabilirsiniz: Gönderdiğiniz her kare yalnızca gelin ve damadın, yani bizim gözümüze emanettir. Başka hiçbir misafir sizin fotoğraf ve videolarınızı göremez.</span></div>
 <label class="lb" for="ad">Adınız Soyadınız <span style="text-transform:none;letter-spacing:0;opacity:.7">(isteğe bağlı)</span></label>
 <input type="text" id="ad" autocomplete="name" placeholder="Kimden geldiğini bilelim">
@@ -131,7 +132,7 @@ $('dosya').addEventListener('change',async e=>{
     satir.querySelector('.ad').textContent=f0.name||'dosya';liste.prepend(satir);
     if(f0.type.startsWith('video/')&&f0.size>MAX_VID){satir.classList.add('hata');satir.querySelector('.ad').textContent+=' — video 100 MB\'tan büyük';continue;}
     const f=await kucult(f0);n++;if(await yukle(f,satir))ok++;}
-  $('durum').textContent=ok?('Teşekkürler! '+ok+' dosya yüklendi 🤍'):'Dosyalar yüklenemedi, lütfen tekrar deneyin.';});
+  $('durum').innerHTML=ok?('Teşekkürler! '+ok+' dosya yüklendi<span class=\"k\" aria-hidden=\"true\"></span>'):'Dosyalar yüklenemedi, lütfen tekrar deneyin.';});
 </script>
 </body>
 </html>
