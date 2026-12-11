@@ -139,6 +139,15 @@ body{margin:0;min-height:100%;background-repeat:no-repeat;box-sizing:border-box;
 .paylas2 .share{min-width:250px;justify-content:center}
 .paylas2+.paylas2 .share{margin-top:0}
 .share.foto{background:rgba(201,212,195,.12);border-color:rgba(201,212,195,.6)}
+.katNot{display:flex;align-items:center;gap:10px;width:min(92%,380px);box-sizing:border-box;margin:2px 0 4px;text-decoration:none;cursor:pointer;padding:12px 14px;border-radius:14px;background:rgba(201,212,195,.14);border:1.5px solid #8fa678;color:var(--ink);font-family:Jost,"Century Gothic",Futura,sans-serif;text-align:left;opacity:0;animation:fade 1.2s ease 1.6s forwards}
+.katNot[hidden]{display:none}
+.katNot .ok{font-style:normal;font-size:26px;line-height:1;color:#b8cc9f;margin-left:auto}
+.katNot:focus-visible{outline:2px solid #b8cc9f;outline-offset:3px}
+.katNot svg{flex:0 0 22px;width:22px;height:22px;color:#b8cc9f;animation:zil 3s ease-in-out 4s infinite;transform-origin:50% 10%}
+.katNot b{display:block;font-weight:600;font-size:16px;letter-spacing:.02em;color:#fff}
+.katNot small{display:block;margin-top:3px;font-size:13.5px;line-height:1.4;color:var(--soft)}
+@keyframes zil{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(14deg)}88%{transform:rotate(-12deg)}92%{transform:rotate(8deg)}96%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.katNot svg{animation:none}}
 .share.kat{background:#4d6138;border-color:#8fa678;color:#fff;font-weight:500;box-shadow:0 0 0 0 rgba(143,166,120,.55);animation:fade 1.2s ease 2.8s forwards,nabizK 2.6s ease-in-out 4s infinite}
 .share.kat:hover{background:#56703e}
 @keyframes nabizK{0%{box-shadow:0 0 0 0 rgba(143,166,120,.5)}70%{box-shadow:0 0 0 12px rgba(143,166,120,0)}100%{box-shadow:0 0 0 0 rgba(143,166,120,0)}}
@@ -245,6 +254,7 @@ body.uyariVar{padding-bottom:120px}
 <button type="button" id="next" aria-label="Sonraki sayfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 </div>
 <p class="hint" id="hint">Sağ tarafa dokunarak davetiyeyi açın</p>
+<a class="katNot" id="katNot" href="https://merve-ile-fatihin-dugunu.github.io/katilim/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span><b>Lütfen katılımınızı bildirin</b><small>Hazırlıklarımızı planlayabilmemiz için katılım durumunuzu bize iletmeniz bizi çok mutlu eder.</small></span><i class="ok" aria-hidden="true">›</i></a>
 <p class="soz">Bir ömür sürecek mutluluğumuzun ilk gününde sizleri de yanımızda görmek isteriz.</p>
 <blockquote class="ayet" aria-live="polite"><div id="ayetIn"><q id="ayetT">Kendileriyle huzura kavuşasınız diye size kendi türünüzden eşler yaratması ve aranıza sevgi ve merhamet koyması da O’nun ayetlerindendir.</q><cite id="ayetS">Rûm Sûresi · 21</cite></div></blockquote>
 <div class="paylas2"><a class="share foto kat" href="https://merve-ile-fatihin-dugunu.github.io/katilim/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 6.6a4.6 4.6 0 0 0-7.6-1.6L12 6.2l-1.2-1.2a4.6 4.6 0 0 0-6.5 6.5L12 19.2l7.7-7.7a4.6 4.6 0 0 0 1.1-4.9z"/></svg>Katılım Bildir</a></div>
@@ -349,7 +359,7 @@ const katBildirildi=()=>{try{return localStorage.getItem('katilimGonderildi')===
 const katKapat=()=>{uy.classList.remove('on');document.body.classList.remove('uyariVar');setTimeout(()=>{uy.hidden=true;},500);};
 const katAc=()=>{if(katBildirildi()||!uy.hidden)return;uy.hidden=false;document.body.classList.add('uyariVar');requestAnimationFrame(()=>requestAnimationFrame(()=>uy.classList.add('on')));};
 function katUyari(c){if(katOnceki===1&&c===2)katAc();katOnceki=c;}
-const katKontrol=()=>{if(katBildirildi()&&!uy.hidden)katKapat();};
+const katNot=document.getElementById('katNot');const katKontrol=()=>{if(katBildirildi()){if(!uy.hidden)katKapat();if(katNot)katNot.hidden=true;}};katKontrol();
 addEventListener('storage',katKontrol);document.addEventListener('visibilitychange',katKontrol);addEventListener('focus',katKontrol);
 uy.addEventListener('click',e=>e.stopPropagation());
 </script>
